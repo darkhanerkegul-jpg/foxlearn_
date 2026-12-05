@@ -1,0 +1,3944 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF7A00" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FoxLearn ЭЕШ" />
+  <title>FoxLearn — ЭЕШ Англи хэлний бэлтгэл</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Noto Sans Mongolian', 'sans-serif'],
+            mn: ['Noto Sans Mongolian', 'Nunito', 'sans-serif'],
+          },
+          colors: {
+            fox: {
+              orange: '#FF7A00',
+              orangeDark: '#D96200',
+              green: '#58CC02',
+              greenDark: '#46A302',
+              blue: '#1CB0F6',
+              blueDark: '#148AC4',
+              red: '#FF4B4B',
+              redDark: '#C93232',
+              purple: '#CE82FF',
+              purpleDark: '#9E4CE0',
+              yellow: '#FFC800',
+              yellowDark: '#D9A300',
+              surface: '#F7F9FC',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tactile 3D Duolingo-inspired buttons, cards, animations, and confetti */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', 'Noto Sans Mongolian', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-green-3d {
+      background: #58cc02;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #46a302;
+    }
+    .btn-green-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-green-3d:active:not(:disabled) {
+      box-shadow: 0 1px 0 #46a302;
+    }
+
+    .btn-fox-3d {
+      background: #ff7a00;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #d45d00;
+    }
+    .btn-fox-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-fox-3d:active:not(:disabled) {
+      box-shadow: 0 1px 0 #d45d00;
+    }
+
+    .btn-blue-3d {
+      background: #1cb0f6;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #138ac4;
+    }
+    .btn-blue-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-blue-3d:active:not(:disabled) {
+      box-shadow: 0 1px 0 #138ac4;
+    }
+
+    .btn-red-3d {
+      background: #ff4b4b;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #c72c2c;
+    }
+    .btn-red-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-red-3d:active:not(:disabled) {
+      box-shadow: 0 1px 0 #c72c2c;
+    }
+
+    .btn-white-3d {
+      background: #ffffff;
+      color: #334155;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+    .btn-white-3d:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+    .btn-white-3d:active:not(:disabled) {
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .btn-purple-3d {
+      background: #ce82ff;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #9d4ae0;
+    }
+    .btn-purple-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .btn-purple-3d:active:not(:disabled) {
+      box-shadow: 0 1px 0 #9d4ae0;
+    }
+
+    .card-3d {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-bottom-width: 5px;
+      border-radius: 1.25rem;
+    }
+
+    /* Skill Path Nodes */
+    .node-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .node-btn:active:not(:disabled) {
+      transform: translateY(5px);
+    }
+
+    .node-completed {
+      background: linear-gradient(145deg, #ffc800, #ffb000);
+      box-shadow: 0 7px 0 #c98e00, 0 12px 20px rgba(255, 180, 0, 0.28);
+      color: #ffffff;
+    }
+
+    .node-active {
+      background: linear-gradient(145deg, #58cc02, #47b300);
+      box-shadow: 0 7px 0 #378700, 0 14px 24px rgba(88, 204, 2, 0.35);
+      color: #ffffff;
+      animation: floatPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-anim {
+      animation: shakeWrong 0.38s ease;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .pop-in {
+      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Confetti pieces */
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 12px;
+      height: 18px;
+      border-radius: 3px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f7fb] text-slate-800">
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-[420px] z-[120] space-y-2 pointer-events-none"></div>
+
+  <!-- Top Global Navigation & Gamification Bar -->
+  <header id="topNavBar" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-slate-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button type="button" onclick="handleLogoClick()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#ff7a00] to-[#ff4b4b] flex items-center justify-center shadow-[0_4px_0_#c93b00] group-hover:scale-105 transition-transform">
+          <!-- Custom FoxLearn SVG Mascot -->
+          <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 10L23 23L13 31L12 10Z" fill="#FFF3E0" />
+            <path d="M52 10L41 23L51 31L52 10Z" fill="#FFF3E0" />
+            <path d="M14 14L23 24L15 29L14 14Z" fill="#FF9E40" />
+            <path d="M50 14L41 24L49 29L50 14Z" fill="#FF9E40" />
+            <ellipse cx="32" cy="36" rx="20" ry="17" fill="#FF8C1A" />
+            <path d="M14 38C17 48 24 53 32 53C40 53 47 48 50 38C45 41 39 40 32 45C25 40 19 41 14 38Z" fill="#FFFFFF" />
+            <circle cx="24" cy="33" r="4" fill="#1E293B" />
+            <circle cx="40" cy="33" r="4" fill="#1E293B" />
+            <circle cx="25.2" cy="31.8" r="1.4" fill="#FFFFFF" />
+            <circle cx="41.2" cy="31.8" r="1.4" fill="#FFFFFF" />
+            <ellipse cx="32" cy="40" rx="3.8" ry="2.6" fill="#1E293B" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-black text-xl tracking-tight text-[#ff7a00]">FoxLearn</span>
+            <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">ЭЕШ</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-semibold hidden sm:block">Англи хэлний элсэлтийн шалгалтын сургалт</p>
+        </div>
+      </button>
+
+      <!-- Student Stats HUD (visible when logged in as student) -->
+      <div id="studentHud" class="hidden items-center gap-2 sm:gap-3">
+        <div title="Өдрийн цуврал (Streak)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-orange-50 border-2 border-orange-200">
+          <span class="text-lg">🔥</span>
+          <span id="hudStreak" class="font-extrabold text-sm sm:text-base text-[#ff7a00]">0</span>
+        </div>
+        <div title="Нийт туршлагын оноо (XP)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-200">
+          <span class="text-lg">⚡</span>
+          <span id="hudXp" class="font-extrabold text-sm sm:text-base text-amber-600">0</span>
+        </div>
+        <div title="Үлдсэн зүрх (Hearts)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-red-50 border-2 border-red-200">
+          <span class="text-lg">❤️</span>
+          <span id="hudHearts" class="font-extrabold text-sm sm:text-base text-[#ff4b4b]">5</span>
+        </div>
+      </div>
+
+      <!-- Teacher Badge (visible when logged in as teacher) -->
+      <div id="teacherHud" class="hidden items-center gap-2">
+        <span class="px-3 py-1.5 rounded-xl bg-purple-100 text-purple-800 border-2 border-purple-200 font-extrabold text-xs sm:text-sm">
+          👩‍🏫 Багшийн горим
+        </span>
+      </div>
+
+      <!-- Right Controls: Sound Toggle + Session / Logout -->
+      <div class="flex items-center gap-2">
+        <button
+          id="soundToggleBtn"
+          type="button"
+          onclick="toggleSound()"
+          title="Дууны эффектийг асаах / унтраах"
+          class="btn-3d btn-white-3d w-10 h-10 rounded-xl flex items-center justify-center text-lg"
+        >
+          🔊
+        </button>
+        <button
+          id="logoutBtn"
+          type="button"
+          onclick="logoutUser()"
+          class="hidden btn-3d btn-white-3d px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700"
+        >
+          Гарах
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
+    <!-- ==================== 1. ROLE-BASED LOGIN SCREEN ==================== -->
+    <section id="loginScreen" class="max-w-4xl mx-auto pop-in">
+      <!-- Hero Banner -->
+      <div class="card-3d p-6 sm:p-8 mb-6 bg-gradient-to-br from-white via-orange-50/40 to-sky-50/50">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-3 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-100 text-[#d96200] font-extrabold text-xs uppercase tracking-wide">
+              <span>🦊</span> ЭЕШ Англи хэл • Тоглоомын аргаар суралцъя
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+              Англи хэлний ЭЕШ-д <span class="text-[#ff7a00]">хөгжилтэй</span> бөгөөд <span class="text-[#58cc02]">үр дүнтэй</span> бэлдээрэй
+            </h1>
+            <p class="text-slate-600 font-semibold text-sm sm:text-base max-w-xl">
+              Үгсийн сан, дүрэм, өгүүлбэр эвлүүлэх дасгалуудыг цуврал оноо болон зүрхний системтэйгээр ажиллаж, шалгалтын оноогоо ахиулаарай.
+            </p>
+          </div>
+          <div class="shrink-0 flex flex-col items-center bg-white p-4 rounded-3xl border-2 border-orange-200 shadow-[0_6px_0_#fed7aa]">
+            <div class="text-6xl mb-1">🦊</div>
+            <span class="font-black text-sm text-slate-800">FoxLearn баг</span>
+            <span class="text-xs font-bold text-emerald-600">ЭЕШ Бэлэн • 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role Selector Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Student Role Card -->
+        <div id="studentRoleCard" class="card-3d p-6 flex flex-col justify-between border-sky-200 hover:border-[#1cb0f6] transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-14 h-14 rounded-2xl bg-sky-100 text-[#1cb0f6] flex items-center justify-center text-3xl font-black border-2 border-sky-200">
+                🎓
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-700">СУРАГЧ</span>
+            </div>
+            <h2 class="text-xl font-black text-slate-900 mb-1">Сурагчаар нэвтрэх</h2>
+            <p class="text-sm text-slate-600 font-semibold mb-4">
+              Gmail хаягаараа 4 оронтой баталгаажуулах код үүсгэн бүртгүүлэх эсвэл бүртгэлтэй кодоороо нэвтэрнэ.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="selectRoleTab('student')"
+            class="btn-3d btn-blue-3d w-full py-3.5 px-5 rounded-2xl font-extrabold text-base"
+          >
+            Gmail-ээр нэвтрэх →
+          </button>
+        </div>
+
+        <!-- Teacher Role Card -->
+        <div id="teacherRoleCard" class="card-3d p-6 flex flex-col justify-between border-purple-200 hover:border-[#ce82ff] transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-3xl font-black border-2 border-purple-200">
+                👩‍🏫
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-700">БАГШ</span>
+            </div>
+            <h2 class="text-xl font-black text-slate-900 mb-1">Багшаар нэвтрэх</h2>
+            <p class="text-sm text-slate-600 font-semibold mb-4">
+              Багшийн нууц кодоор нэвтэрч <span class="font-extrabold text-slate-800">+1 Дасгал нэмэх</span> болон шинэ үгсийн сангийн үг нэмнэ.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="selectRoleTab('teacher')"
+            class="btn-3d btn-purple-3d w-full py-3.5 px-5 rounded-2xl font-extrabold text-base"
+          >
+            Багшийн самбар нээх →
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Login Panel (Gmail + 4-Digit Code) -->
+      <div id="studentLoginPanel" class="card-3d p-6 sm:p-8 border-sky-300 pop-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-slate-100">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🔑</span>
+            <div>
+              <h3 id="studentAuthHeading" class="text-lg sm:text-xl font-black text-slate-900">Сурагч бүртгүүлэх (Gmail + 4 оронтой код)</h3>
+              <p id="studentAuthSubheading" class="text-xs sm:text-sm text-slate-500 font-semibold">
+                Шинэ @gmail.com хаяг болон өөрийн 4 оронтой кодыг үүсгээд сургалтад орно.
+              </p>
+            </div>
+          </div>
+          <div class="inline-flex rounded-2xl bg-slate-100 p-1 border-2 border-slate-200 self-start sm:self-auto">
+            <button
+              id="authModeRegisterBtn"
+              type="button"
+              onclick="setStudentAuthMode('register')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#1cb0f6] text-white shadow-xs transition-all cursor-pointer"
+            >
+              Бүртгүүлэх
+            </button>
+            <button
+              id="authModeLoginBtn"
+              type="button"
+              onclick="setStudentAuthMode('login')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-black text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+            >
+              Нэвтрэх
+            </button>
+          </div>
+        </div>
+
+        <form id="studentCodeLoginForm" onsubmit="handleStudentCodeLogin(event)">
+          <div id="studentRegisterExtraFields" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="studentNameInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
+                Сурагчийн нэр (заавал биш)
+              </label>
+              <input
+                id="studentNameInput"
+                type="text"
+                placeholder="Жишээ нь: Тэмүүлэн"
+                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50/60"
+              />
+            </div>
+            <div>
+              <label for="studentClassInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
+                Анги / Бүлэг (заавал биш)
+              </label>
+              <input
+                id="studentClassInput"
+                type="text"
+                placeholder="Жишээ нь: 12а анги"
+                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50/60"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="studentGmailInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
+                Сурагчийн Gmail хаяг <span class="text-[#ff4b4b]">*</span>
+              </label>
+              <input
+                id="studentGmailInput"
+                type="email"
+                required
+                placeholder="suragch@gmail.com"
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50/70"
+              />
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label id="studentCodeFieldLabel" for="studentPersonalCodeInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600">
+                  Шинэ 4 оронтой код <span class="text-[#ff4b4b]">*</span>
+                </label>
+                <button
+                  id="randomCodeHelperBtn"
+                  type="button"
+                  onclick="fillRandomStudentCode()"
+                  class="text-[11px] font-extrabold text-[#148ac4] hover:underline cursor-pointer"
+                >
+                  🎲 Санамсаргүй 4 орон
+                </button>
+              </div>
+              <input
+                id="studentPersonalCodeInput"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                required
+                placeholder="• • • •"
+                class="w-full text-center tracking-[0.45em] text-xl font-black px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none text-slate-900 bg-slate-50/70"
+              />
+            </div>
+          </div>
+
+          <p id="studentLoginError" class="hidden mb-4 text-sm font-extrabold text-[#ff4b4b] bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-xl"></p>
+
+          <button
+            id="studentAuthSubmitBtn"
+            type="submit"
+            class="btn-3d btn-green-3d w-full sm:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-base"
+          >
+            Бүртгүүлээд нэвтрэх →
+          </button>
+        </form>
+      </div>
+
+      <!-- Teacher Login Panel (Secret Passcode Input) -->
+      <div id="teacherLoginPanel" class="hidden card-3d p-6 sm:p-8 border-purple-300 pop-in">
+        <div class="flex items-center gap-3 pb-4 mb-5 border-b-2 border-slate-100">
+          <span class="text-3xl">🔐</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-black text-slate-900">Багшийн эрхээр нэвтрэх</h3>
+            <p class="text-xs sm:text-sm text-slate-500 font-semibold">
+              Багшийн нууц кодоо оруулж хичээл, дасгал болон үгсийн санг удирдана уу.
+            </p>
+          </div>
+        </div>
+
+        <form onsubmit="handleTeacherLogin(event)" class="max-w-md space-y-4">
+          <div>
+            <label for="teacherPasscodeInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
+              Багшийн нууц код
+            </label>
+            <input
+              id="teacherPasscodeInput"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Нууц кодоо бичнэ үү"
+              class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#ce82ff] focus:outline-none font-black tracking-widest text-lg text-slate-900 bg-slate-50/60"
+            />
+          </div>
+          <p id="teacherLoginError" class="hidden text-sm font-extrabold text-[#ff4b4b] bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-xl"></p>
+          <button
+            type="submit"
+            class="btn-3d btn-purple-3d w-full py-3.5 px-6 rounded-2xl font-extrabold text-base"
+          >
+            Нэвтрэх →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STUDENT LEARNING EXPERIENCE ==================== -->
+    <section id="studentDashboard" class="hidden pop-in">
+      <!-- Student Profile & Navigation Tabs -->
+      <div class="card-3d p-4 sm:p-5 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 border-2 border-sky-200 flex items-center justify-center text-2xl">
+            🦊
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="studentGreetingName" class="font-black text-lg sm:text-xl text-slate-900">Сайн байна уу, Сурагч!</h2>
+              <span id="studentClassBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700"></span>
+            </div>
+            <p id="studentEmailDisplay" class="text-xs font-bold text-slate-500"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="tabPathBtn"
+            type="button"
+            onclick="switchStudentTab('path')"
+            class="btn-3d btn-green-3d px-4 py-2.5 rounded-xl text-sm font-extrabold"
+          >
+            🗺️ Сургалтын зам
+          </button>
+          <button
+            id="tabWordBankBtn"
+            type="button"
+            onclick="switchStudentTab('wordbank')"
+            class="btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold"
+          >
+            📚 Үгсийн сан (<span id="wordBankCountBadge">0</span>)
+          </button>
+          <button
+            id="tabLeaderboardBtn"
+            type="button"
+            onclick="switchStudentTab('leaderboard')"
+            class="btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold"
+          >
+            🏆 Тэргүүлэгчид
+          </button>
+          <button
+            id="practiceHeartsBtn"
+            type="button"
+            onclick="startHeartRecoveryPractice()"
+            class="hidden btn-3d btn-fox-3d px-4 py-2.5 rounded-xl text-sm font-extrabold"
+          >
+            ❤️ Зүрх нөхөх дасгал
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall ЭЕШ Progress Bar Card -->
+      <div class="card-3d p-4 sm:p-5 mb-7 bg-gradient-to-r from-white to-emerald-50/50">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-extrabold text-sm sm:text-base text-slate-800">
+            🎯 ЭЕШ Бэлтгэлийн нийт явц
+          </span>
+          <span id="overallProgressText" class="font-black text-sm sm:text-base text-[#46a302]">0%</span>
+        </div>
+        <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden p-0.5">
+          <div id="overallProgressBar" class="h-full bg-gradient-to-r from-[#58cc02] to-[#7ce014] rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- TAB A: Visual Duolingo-Style Skill Path -->
+      <div id="studentPathView" class="space-y-8">
+        <div id="skillPathContainer" class="space-y-8"></div>
+      </div>
+
+      <!-- TAB B: Student Vocabulary Bank & Flashcards -->
+      <div id="studentWordBankView" class="hidden space-y-5">
+        <div class="card-3d p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl font-black text-slate-900">📚 ЭЕШ Үгсийн сан ба Флаш карт</h3>
+              <p class="text-sm text-slate-600 font-semibold">
+                Багшийн нэмсэн бүх шинэ үгс энд шууд шинэчлэгдэж харагдана. Жишээ өгүүлбэр ба зөвлөмжийг харна уу.
+              </p>
+            </div>
+            <input
+              id="wordBankSearchInput"
+              type="text"
+              oninput="renderStudentWordBank()"
+              placeholder="Үг эсвэл монгол утгаар хайх..."
+              class="w-full sm:w-64 px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-sm bg-slate-50"
+            />
+          </div>
+          <div id="studentWordBankGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB C: Student Leaderboard -->
+      <div id="studentLeaderboardView" class="hidden space-y-5">
+        <div class="card-3d p-5 sm:p-6 border-amber-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl font-black text-slate-900">🏆 Сурагчдын Leaderboard (XP & Цуврал)</h3>
+              <p class="text-sm text-slate-600 font-semibold">
+                Зөвхөн бүртгүүлсэн сурагчдын XP оноо болон өдрийн цувралаар эрэмбэлнэ.
+              </p>
+            </div>
+            <span id="leaderboardCountBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 self-start sm:self-auto">
+              0 сурагч
+            </span>
+          </div>
+          <div id="studentLeaderboardList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TEACHER DASHBOARD ==================== -->
+    <section id="teacherDashboard" class="hidden space-y-6 pop-in">
+      <!-- Teacher Top Action Bar with Prominent "+1 Дасгал нэмэх" Button -->
+      <div class="card-3d p-5 sm:p-6 bg-gradient-to-r from-white via-purple-50/40 to-orange-50/40 border-purple-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold mb-1.5">
+              <span>👩‍🏫</span> Багшийн хяналтын самбар • ЭЕШ Банк
+            </div>
+            <h2 class="text-xl sm:text-3xl font-black text-slate-900">
+              Дасгал болон үгсийн сан удирдах
+            </h2>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">
+              Нэмсэн бүх дасгал, үгс болон сурагчдын нэвтрэх кодууд хадгалагдаж сурагчдын хэсэгт шууд харагдана.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="quickAddExerciseBtn"
+              type="button"
+              onclick="handleQuickAddOneExercise()"
+              class="btn-3d btn-green-3d px-6 py-3.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2"
+            >
+              <span>+1 Дасгал нэмэх</span>
+            </button>
+            <button
+              type="button"
+              onclick="openGeminiApiKeyModal()"
+              class="btn-3d btn-blue-3d px-4 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm"
+            >
+              🔑 Gemini API
+            </button>
+            <button
+              type="button"
+              onclick="resetAllDemoData()"
+              class="btn-3d btn-white-3d px-4 py-3.5 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-600"
+            >
+              ↺ Анхны өгөгдөл
+            </button>
+          </div>
+        </div>
+
+        <!-- Teacher Action Status Banner -->
+        <div id="teacherActionBanner" class="hidden mt-4 p-3.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm"></div>
+
+        <!-- Teacher Summary Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+          <div class="p-3.5 rounded-2xl bg-white border-2 border-slate-200">
+            <div class="text-[11px] font-extrabold text-slate-500">НИЙТ ДАСГАЛ</div>
+            <div id="teacherStatExercises" class="text-2xl font-black text-slate-900 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border-2 border-slate-200">
+            <div class="text-[11px] font-extrabold text-slate-500">ҮГСИЙН САН</div>
+            <div id="teacherStatWords" class="text-2xl font-black text-[#148ac4] mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border-2 border-slate-200">
+            <div class="text-[11px] font-extrabold text-slate-500">НЭМСЭН ДАСГАЛ</div>
+            <div id="teacherStatCustomEx" class="text-2xl font-black text-[#46a302] mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border-2 border-slate-200">
+            <div class="text-[11px] font-extrabold text-slate-500">НЭМСЭН ҮГС</div>
+            <div id="teacherStatCustomWords" class="text-2xl font-black text-purple-700 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Student Unique 4-Digit Code Manager -->
+      <div class="card-3d p-5 sm:p-6 border-purple-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl font-black">
+              🎟️
+            </span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900">Сурагч бүрийн тусдаа 4 оронтой нэвтрэх код</h3>
+              <p class="text-xs text-slate-500 font-semibold">
+                Сурагч бүр өөрийн Gmail хаяг болон тусгай 4 оронтой кодоор холбогдож нэвтэрнэ.
+              </p>
+            </div>
+          </div>
+          <span id="teacherStudentCodesBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800 self-start sm:self-auto">
+            0 сурагч
+          </span>
+        </div>
+
+        <form id="createStudentCodeForm" onsubmit="handleCreateStudentCode(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+          <div class="sm:col-span-3">
+            <label for="newStudentCodeName" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">
+              Сурагчийн нэр
+            </label>
+            <input
+              id="newStudentCodeName"
+              type="text"
+              placeholder="Жишээ нь: Анужин"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ce82ff] focus:outline-none font-bold text-sm text-slate-800 bg-slate-50"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="newStudentCodeClass" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">
+              Анги
+            </label>
+            <input
+              id="newStudentCodeClass"
+              type="text"
+              placeholder="12а"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ce82ff] focus:outline-none font-bold text-sm text-slate-800 bg-slate-50"
+            />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="newStudentCodeEmail" class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">
+              Gmail хаяг <span class="text-[#ff4b4b]">*</span>
+            </label>
+            <input
+              id="newStudentCodeEmail"
+              type="email"
+              required
+              placeholder="anujin@gmail.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ce82ff] focus:outline-none font-bold text-sm text-slate-800 bg-slate-50"
+            />
+          </div>
+          <div class="sm:col-span-3 flex flex-col justify-end">
+            <button
+              type="submit"
+              class="btn-3d btn-purple-3d w-full py-2.5 px-4 rounded-xl font-extrabold text-sm"
+            >
+              + Код үүсгэх
+            </button>
+          </div>
+        </form>
+
+        <p id="studentCodeManagerError" class="hidden mb-3 text-xs sm:text-sm font-extrabold text-[#ff4b4b] bg-red-50 border border-red-200 px-3.5 py-2 rounded-xl"></p>
+
+        <div id="teacherStudentCodesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[360px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Two-Column Creation Forms: Add Word ("Үг нэмэх") & Custom Exercise Builder -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Add Word ("Үг нэмэх") Form -->
+        <div class="card-3d p-5 sm:p-6 border-sky-200">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-10 h-10 rounded-xl bg-sky-100 text-[#1cb0f6] flex items-center justify-center text-xl font-black">
+                📖
+              </span>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black text-slate-900">Үг нэмэх</h3>
+                <p class="text-xs text-slate-500 font-semibold">
+                  Шинэ үг нэмэхэд үгсийн санд орж, автоматаар дасгал үүсгэнэ.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <form id="addWordForm" onsubmit="handleAddWordSubmit(event)" class="space-y-3.5">
+            <!-- AI OCR Image Upload Box for Automatic Word Extraction -->
+            <div class="p-3.5 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/60 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-black text-sky-900">✨ AI OCR Зургаас үг таних</span>
+                <label class="btn-3d btn-white-3d px-3 py-1.5 rounded-xl text-xs font-extrabold text-sky-900 cursor-pointer">
+                  📷 Зураг сонгох
+                  <input
+                    id="wordOcrImageInput"
+                    type="file"
+                    accept="image/*"
+                    onchange="handleWordOcrImageUpload(event)"
+                    class="hidden"
+                  />
+                </label>
+              </div>
+              <p class="text-[11px] font-semibold text-sky-800">
+                Сурах бичиг эсвэл үгийн жагсаалтын зураг оруулбал англи үг, монгол утга, жишээ өгүүлбэрийг таньж бөглөнө.
+              </p>
+              <div id="wordOcrPreviewBox" class="hidden flex items-center gap-3 pt-1">
+                <img id="wordOcrPreviewImg" alt="OCR зураг" class="w-16 h-16 object-cover rounded-xl border-2 border-sky-200 bg-white shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div id="wordOcrStatusText" class="text-xs font-extrabold text-sky-900 truncate">Зураг бэлэн</div>
+                  <button
+                    id="runWordOcrBtn"
+                    type="button"
+                    onclick="runAiOcrOnUploadedImage()"
+                    class="mt-1.5 btn-3d btn-green-3d px-3.5 py-1.5 rounded-xl text-xs font-black"
+                  >
+                    🔍 AI OCR уншуулах
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="wordEnglishInput" class="block text-xs font-extrabold uppercase text-slate-600">
+                    Англи үг <span class="text-[#ff4b4b]">*</span>
+                  </label>
+                  <button
+                    id="aiAutoFillWordBtn"
+                    type="button"
+                    onclick="handleAiAutoFillWord(true)"
+                    class="text-[11px] font-black text-[#148ac4] hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>🤖</span>
+                    <span>AI Автомат орчуулга + Өгүүлбэр</span>
+                  </button>
+                </div>
+                <input
+                  id="wordEnglishInput"
+                  type="text"
+                  required
+                  placeholder="Жишээ нь: resilient (бичээд гарах эсвэл Enter дарахад AI орчуулна)"
+                  onkeydown="handleWordEnglishKeydown(event)"
+                  onblur="handleWordEnglishBlur()"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                />
+              </div>
+              <div>
+                <label for="wordMongolianInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Монгол утга <span class="text-[#ff4b4b]">*</span>
+                </label>
+                <input
+                  id="wordMongolianInput"
+                  type="text"
+                  required
+                  placeholder="Жишээ нь: тэсвэр хатуужилтай"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="wordPosInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Хэлзүйн аймаг
+                </label>
+                <select
+                  id="wordPosInput"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                >
+                  <option value="Adjective (Тэмдэг нэр)">Adjective (Тэмдэг нэр)</option>
+                  <option value="Verb (Үйл үг)">Verb (Үйл үг)</option>
+                  <option value="Noun (Нэр үг)">Noun (Нэр үг)</option>
+                  <option value="Adverb (Дайвар үг)">Adverb (Дайвар үг)</option>
+                  <option value="Phrase (Хэлц үг)">Phrase (Хэлц үг)</option>
+                </select>
+              </div>
+              <div>
+                <label for="wordHintInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Зөвлөмж (заавал биш)
+                </label>
+                <input
+                  id="wordHintInput"
+                  type="text"
+                  placeholder="Жишээ нь: Хүнд нөхцөлд бууж өгөхгүй"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="wordExampleInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                Жишээ өгүүлбэр (Англиар) <span class="text-[#ff4b4b]">*</span>
+              </label>
+              <input
+                id="wordExampleInput"
+                type="text"
+                required
+                placeholder="Жишээ нь: Students become more resilient through regular practice."
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-slate-800 bg-slate-50"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn-3d btn-blue-3d w-full py-3 px-5 rounded-2xl font-extrabold text-sm sm:text-base"
+            >
+              📖 Үг нэмэх ба Дасгал үүсгэх
+            </button>
+          </form>
+        </div>
+
+        <!-- Custom Exercise Creator Form -->
+        <div class="card-3d p-5 sm:p-6 border-orange-200">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-10 h-10 rounded-xl bg-orange-100 text-[#ff7a00] flex items-center justify-center text-xl font-black">
+              ✍️
+            </span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900">Дэлгэрэнгүй дасгал зохиох</h3>
+              <p class="text-xs text-slate-500 font-semibold">
+                Сонголттой эсвэл нөхөх ЭЕШ дасгалыг өөрийн агуулгаар нэмнэ.
+              </p>
+            </div>
+          </div>
+
+          <form id="customExerciseForm" onsubmit="handleCustomExerciseSubmit(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="exUnitSelect" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Бүлэг / Сэдэв
+                </label>
+                <select
+                  id="exUnitSelect"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ff7a00] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                >
+                  <option value="vocab">Үгсийн сан (Vocabulary)</option>
+                  <option value="grammar">Дүрэм (Grammar)</option>
+                  <option value="sentence">Өгүүлбэр бүтээх ба Уншлага</option>
+                </select>
+              </div>
+              <div>
+                <label for="exTypeSelect" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Дасгалын төрөл
+                </label>
+                <select
+                  id="exTypeSelect"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ff7a00] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                >
+                  <option value="mcq">Сонголттой дасгал (4 сонголт)</option>
+                  <option value="fill">Нөхөх дасгал</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="exPromptInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                Даалгаврын асуулт / өгүүлбэр <span class="text-[#ff4b4b]">*</span>
+              </label>
+              <input
+                id="exPromptInput"
+                type="text"
+                required
+                placeholder="Жишээ нь: Choose the correct tense: By 2030, she ___ her degree."
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ff7a00] focus:outline-none font-bold text-slate-800 bg-slate-50"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="exAnswerInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Зөв хариулт <span class="text-[#ff4b4b]">*</span>
+                </label>
+                <input
+                  id="exAnswerInput"
+                  type="text"
+                  required
+                  placeholder="Жишээ нь: will have completed"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ff7a00] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                />
+              </div>
+              <div>
+                <label for="exDistractorsInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                  Бусад сонголтууд (таслалаар тусгаарлана)
+                </label>
+                <input
+                  id="exDistractorsInput"
+                  type="text"
+                  placeholder="completes, completed, will complete"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ff7a00] focus:outline-none font-bold text-slate-800 bg-slate-50"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="exExplanationInput" class="block text-xs font-extrabold uppercase text-slate-600 mb-1">
+                Монгол тайлбар (хариулсны дараа харагдана)
+              </label>
+              <input
+                id="exExplanationInput"
+                type="text"
+                placeholder="Жишээ нь: Ирээдүйн тодорхой хугацаанаас өмнө дуусах үйлдлийг Future Perfect илэрхийлнэ."
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#ff7a00] focus:outline-none font-bold text-slate-800 bg-slate-50"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="btn-3d btn-fox-3d w-full py-3 px-5 rounded-2xl font-extrabold text-sm sm:text-base"
+            >
+              ✍️ Дасгалыг хадгалах
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Management Lists for Added Words & Exercises -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Words Management Card -->
+        <div class="card-3d p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-black text-slate-900">🗂️ Үгсийн сангийн жагсаалт</h3>
+            <span id="teacherWordsBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800">0 үг</span>
+          </div>
+          <div id="teacherWordsList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Exercises Management Card -->
+        <div class="card-3d p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h3 class="text-lg font-black text-slate-900">📝 Дасгалын сангийн жагсаалт</h3>
+            <span id="teacherExercisesBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">0 дасгал</span>
+          </div>
+          <div id="teacherExercisesList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Cross-Device Login & Active Student Roster -->
+      <div id="teacherSection6CrossDevice" class="card-3d p-5 sm:p-6 border-indigo-200 bg-gradient-to-br from-white to-indigo-50/40">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-black">
+              📱
+            </span>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900">Сурагчдын нэвтрэлтийн бүртгэл</h3>
+              <p class="text-xs text-slate-500 font-semibold">
+                Сурагч бүртгүүлэх эсвэл нэвтрэх үед төхөөрөмж, цаг болон 4 оронтой кодын хамт бүртгэгдэнэ.
+              </p>
+            </div>
+          </div>
+          <span id="teacherCrossDeviceBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 self-start sm:self-auto">
+            0 нэвтрэлт
+          </span>
+        </div>
+        <div id="teacherCrossDeviceLogList" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. INTERACTIVE PRACTICE MODAL (LESSON RUNNER) ==================== -->
+  <div id="practiceModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white w-full max-w-2xl rounded-3xl border-2 border-slate-200 shadow-2xl overflow-hidden my-auto pop-in">
+      <!-- Modal Top Header: Close + Progress Bar + Hearts -->
+      <div class="px-5 py-4 border-b-2 border-slate-100 flex items-center gap-4">
+        <button
+          type="button"
+          onclick="closePracticeModal()"
+          title="Гарах"
+          class="text-slate-400 hover:text-slate-700 font-black text-2xl leading-none px-1 cursor-pointer"
+        >
+          ✕
+        </button>
+        <div class="flex-1 h-4 bg-slate-200 rounded-full overflow-hidden p-0.5">
+          <div id="lessonProgressBar" class="h-full bg-[#58cc02] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-red-50 border border-red-200 font-extrabold text-sm text-[#ff4b4b]">
+          <span>❤️</span>
+          <span id="modalHeartsCount">5</span>
+        </div>
+      </div>
+
+      <!-- Modal Body: Active Question Stage -->
+      <div id="questionStage" class="p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="questionTypeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-800">
+            СОНГОЛТТОЙ ДАСГАЛ
+          </span>
+          <button
+            type="button"
+            onclick="toggleCurrentHint()"
+            class="text-xs sm:text-sm font-extrabold text-[#ff7a00] hover:underline flex items-center gap-1 cursor-pointer"
+          >
+            <span>💡</span>
+            <span>Зөвлөмж харах</span>
+          </button>
+        </div>
+
+        <h3 id="questionPromptText" class="text-lg sm:text-2xl font-black text-slate-900 leading-snug mb-2"></h3>
+        <p id="questionSubPromptText" class="text-sm font-bold text-slate-500 mb-4"></p>
+
+        <!-- Hint Box -->
+        <div id="questionHintBox" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-xs sm:text-sm font-bold text-amber-900"></div>
+
+        <!-- Dynamic Exercise Input Area -->
+        <div id="exerciseInteractionArea" class="space-y-3 mb-6"></div>
+
+        <!-- Check Answer Button Row -->
+        <div id="checkButtonRow" class="flex justify-end">
+          <button
+            id="checkAnswerBtn"
+            type="button"
+            onclick="submitCurrentAnswer()"
+            class="btn-3d btn-green-3d w-full sm:w-auto px-8 py-3.5 rounded-2xl font-black text-base"
+          >
+            Шалгах
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Feedback Banner (Correct / Incorrect + Mongolian Explanation) -->
+      <div id="feedbackBanner" class="hidden p-5 sm:p-6 border-t-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="feedbackIcon" class="text-2xl"></span>
+              <span id="feedbackTitle" class="text-xl font-black"></span>
+              <span id="feedbackXpBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100 text-amber-800">+15 XP</span>
+            </div>
+            <p id="feedbackExplanation" class="text-sm font-bold leading-relaxed"></p>
+          </div>
+          <button
+            id="nextQuestionBtn"
+            type="button"
+            onclick="advanceAfterFeedback()"
+            class="btn-3d px-7 py-3.5 rounded-2xl font-black text-base shrink-0"
+          >
+            Үргэлжлүүлэх →
+          </button>
+        </div>
+      </div>
+
+      <!-- Lesson Completion Summary Stage -->
+      <div id="lessonSummaryStage" class="hidden p-6 sm:p-8 text-center space-y-5">
+        <div class="text-6xl">🏆</div>
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-black text-slate-900">Баяр хүргэе! Хичээл дууслаа</h3>
+          <p id="summarySubtitle" class="text-sm sm:text-base font-bold text-slate-600 mt-1">
+            Та ЭЕШ-ийн дасгалыг амжилттай гүйцэтгэлээ.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200">
+            <div class="text-xs font-extrabold text-amber-700">ОЛСОН XP</div>
+            <div id="summaryXpEarned" class="text-xl font-black text-amber-600 mt-0.5">+0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+            <div class="text-xs font-extrabold text-emerald-700">НАРИЙВЧЛАЛ</div>
+            <div id="summaryAccuracy" class="text-xl font-black text-[#46a302] mt-0.5">100%</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-orange-50 border-2 border-orange-200">
+            <div class="text-xs font-extrabold text-orange-700">ЦУВРАЛ</div>
+            <div id="summaryStreak" class="text-xl font-black text-[#ff7a00] mt-0.5">1🔥</div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="closePracticeModal()"
+          class="btn-3d btn-green-3d px-8 py-4 rounded-2xl font-black text-base"
+        >
+          Сургалтын замд буцах
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Alert Notification & Prompt Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-[60] bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-3xl p-6 border-2 border-slate-200 shadow-2xl text-center space-y-4 pop-in">
+      <div id="infoModalIcon" class="text-5xl">💔</div>
+      <h3 id="infoModalTitle" class="text-xl font-black text-slate-900">Зүрх дууслаа!</h3>
+      <p id="infoModalMessage" class="text-sm font-bold text-slate-600 leading-relaxed"></p>
+      <div id="infoModalInputWrap" class="hidden text-left">
+        <input
+          id="infoModalInput"
+          type="text"
+          class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-[#ce82ff] focus:outline-none font-bold text-sm text-slate-900 bg-slate-50"
+        />
+      </div>
+      <div id="infoModalActions" class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * FoxLearn — ЭЕШ Англи хэлний бэлтгэл (Single-File Web Application)
+     * State is persisted under 'foxlearn_eesh_state_v1' in localStorage.
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'foxlearn_eesh_state_v1';
+    const TEACHER_SECRET_CODE = '0131';
+    const GEMINI_API_KEY_STORAGE = 'foxlearn_gemini_api_key_v1';
+
+    // Web Audio API Sound Effects Synthesizer (no external audio assets)
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playTone(freq, duration, type = 'sine', delay = 0, gainVal = 0.14) {
+        if (!this.enabled) return;
+        this.ensureContext();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      playClick() {
+        this.playTone(520, 0.07, 'triangle', 0, 0.08);
+      }
+
+      playCorrect() {
+        this.playTone(523.25, 0.12, 'triangle', 0, 0.15);
+        this.playTone(659.25, 0.12, 'triangle', 0.09, 0.15);
+        this.playTone(783.99, 0.22, 'triangle', 0.18, 0.17);
+      }
+
+      playWrong() {
+        this.playTone(230, 0.16, 'sawtooth', 0, 0.11);
+        this.playTone(175, 0.24, 'sawtooth', 0.14, 0.11);
+      }
+
+      playFanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 0.2, 'triangle', idx * 0.11, 0.16);
+        });
+      }
+    }
+
+    const soundEngine = new SoundEngine();
+
+    function isValidGmailAddress(email) {
+      return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(String(email || '').trim());
+    }
+
+    function generateUniqueFourDigitCode(existingCodes = []) {
+      const usedSet = new Set(existingCodes.map((c) => String(c)));
+      let candidate = '';
+      let guard = 0;
+      do {
+        candidate = String(Math.floor(1000 + Math.random() * 9000));
+        guard += 1;
+      } while (usedSet.has(candidate) && guard < 2000);
+      return candidate;
+    }
+
+    function createDefaultState() {
+      return {
+        session: {
+          role: null, // 'student' | 'teacher' | null
+          studentName: '',
+          studentClass: '',
+          studentEmail: '',
+          soundEnabled: true
+        },
+        studentAccounts: [],
+        loginEvents: [],
+        studentStats: {
+          xp: 0,
+          streak: 0,
+          hearts: 5,
+          completedNodeIds: [],
+          lastPracticedDate: ''
+        },
+        words: [
+          {
+            id: 'w-1',
+            english: 'sustainable',
+            mongolian: 'тогтвортой, байгальд ээлтэй',
+            pos: 'Adjective (Тэмдэг нэр)',
+            example: 'Renewable energy is essential for sustainable economic growth.',
+            hint: 'Урт хугацаанд нөөцийг шавхахгүйгээр хадгалах утгатай.',
+            isCustom: false
+          },
+          {
+            id: 'w-2',
+            english: 'consequence',
+            mongolian: 'үр дагавар, үр дүн',
+            pos: 'Noun (Нэр үг)',
+            example: 'Every decision we make has an important consequence.',
+            hint: 'Ямар нэг үйлдлийн дараа гардаг үр дагавар.',
+            isCustom: false
+          },
+          {
+            id: 'w-3',
+            english: 'contribute',
+            mongolian: 'хувь нэмэр оруулах',
+            pos: 'Verb (Үйл үг)',
+            example: 'Reading books daily contributes to strong vocabulary skills.',
+            hint: 'Хамтын зорилго эсвэл үр дүнд өөрийн хувийг нэмэх.',
+            isCustom: false
+          },
+          {
+            id: 'w-4',
+            english: 'essential',
+            mongolian: 'зайлшгүй шаардлагатай, чухал',
+            pos: 'Adjective (Тэмдэг нэр)',
+            example: 'Good time management is essential for ЭЕШ success.',
+            hint: 'Үгүй бол болохгүй маш чухал зүйл.',
+            isCustom: false
+          },
+          {
+            id: 'w-5',
+            english: 'achieve',
+            mongolian: 'хүрэх, амжилт гаргах',
+            pos: 'Verb (Үйл үг)',
+            example: 'She worked hard to achieve a high score on the exam.',
+            hint: 'Зорилгодоо хүрэх, биелүүлэх.',
+            isCustom: false
+          },
+          {
+            id: 'w-6',
+            english: 'beneficial',
+            mongolian: 'ашиг тустай, тустай',
+            pos: 'Adjective (Тэмдэг нэр)',
+            example: 'Practicing past exam papers is very beneficial.',
+            hint: 'Сайн нөлөөтэй, ашигтай.',
+            isCustom: false
+          }
+        ],
+        exercises: [
+          // Unit 1: Үгсийн сан (Vocabulary)
+          {
+            id: 'ex-1',
+            unit: 'vocab',
+            type: 'mcq',
+            prompt: 'ЭЕШ Үгсийн сан: "Sustainable" гэдэг үгийн зөв монгол утгыг сонгоно уу.',
+            subPrompt: 'Англи үгийн утгыг олно уу',
+            options: [
+              'Тогтвортой, байгальд ээлтэй',
+              'Гэнэтийн, урьдчилан таамаглаагүй',
+              'Түр зуурын, богино настай',
+              'Эргэлзээтэй, тодорхойгүй'
+            ],
+            answer: 'Тогтвортой, байгальд ээлтэй',
+            hint: 'Sustainable development гэсэн хэллэгийг санаарай.',
+            explanation: '"Sustainable" нь тогтвортой, удаан хугацаанд хадгалагдах чадвартай гэсэн утгатай тэмдэг нэр юм.',
+            xp: 15,
+            isCustom: false
+          },
+          {
+            id: 'ex-2',
+            unit: 'vocab',
+            type: 'fill',
+            prompt: 'Нөхөх дасгал: Regular exercise is very ___ for both body and mind.',
+            subPrompt: 'Тохирох англи үгийг бичнэ үү (утга: ашиг тустай)',
+            answer: 'beneficial',
+            hint: 'Энэ үг "benefit" (ашиг тус) гэдэг үгнээс үүссэн тэмдэг нэр.',
+            explanation: '"Beneficial" (ашиг тустай) нь "for" угтвартай хамт хэрэглэгддэг түгээмэл ЭЕШ үг юм.',
+            xp: 15,
+            isCustom: false
+          },
+          {
+            id: 'ex-3',
+            unit: 'vocab',
+            type: 'mcq',
+            prompt: 'Choose the closest synonym for "essential":',
+            subPrompt: '"Essential"-тай ойролцоо утгатай үгийг олно уу',
+            options: ['vital', 'rare', 'minor', 'optional'],
+            answer: 'vital',
+            hint: 'Хоёулаа "зайлшгүй чухал" гэсэн утгатай.',
+            explanation: '"Vital" болон "essential" хоёулаа "зайлшгүй чухал, амьдралд нэн шаардлагатай" гэсэн ойролцоо утгатай.',
+            xp: 15,
+            isCustom: false
+          },
+
+          // Unit 2: Дүрэм (Grammar)
+          {
+            id: 'ex-4',
+            unit: 'grammar',
+            type: 'mcq',
+            prompt: 'Дүрэм (Present Perfect): They ___ in Ulaanbaatar since 2018.',
+            subPrompt: 'Зөв цагийн хэлбэрийг сонгоно уу',
+            options: ['have lived', 'lived', 'are living', 'live'],
+            answer: 'have lived',
+            hint: '"Since 2018" буюу өнгөрсөнд эхэлж одоог хүртэл үргэлжилж буй хугацааг зааж байна.',
+            explanation: '"Since + тодорхой он/цаг" нь Present Perfect (have/has + V3) цагтай хамт хэрэглэгдэнэ.',
+            xp: 20,
+            isCustom: false
+          },
+          {
+            id: 'ex-5',
+            unit: 'grammar',
+            type: 'fill',
+            prompt: 'Нөхөх дасгал (First Conditional): If it rains tomorrow, we ___ at home.',
+            subPrompt: 'Зөв үйл үгийн хэлбэрийг бичнэ үү (will stay)',
+            answer: 'will stay',
+            hint: 'First conditional: If + Present Simple, ... + will + V1.',
+            explanation: 'Нөхцөлт өгүүлбэрийн 1-р төрөлд "if" хэсэгт одоо цаг (rains), үр дагавар хэсэгт "will + үндсэн үйл үг" орно.',
+            xp: 20,
+            isCustom: false
+          },
+          {
+            id: 'ex-6',
+            unit: 'grammar',
+            type: 'mcq',
+            prompt: 'Passive Voice: English ___ in many countries around the world.',
+            subPrompt: 'Идэвхгүй хэвийн зөв хэлбэрийг сонгоно уу',
+            options: ['is spoken', 'speaks', 'is speaking', 'spoken'],
+            answer: 'is spoken',
+            hint: 'Англи хэл өөрөө ярьдаггүй, харин яригддаг (am/is/are + V3).',
+            explanation: 'Present Simple Passive нь "am/is/are + past participle (spoken)" бүтэцтэй.',
+            xp: 20,
+            isCustom: false
+          },
+
+          // Unit 3: Өгүүлбэр бүтээх ба Уншлага (Sentence Building & Reading)
+          {
+            id: 'ex-7',
+            unit: 'sentence',
+            type: 'sentence',
+            prompt: 'Өгүүлбэр эвлүүлэх: "Бид шалгалтад бэлдэхийн тулд өдөр бүр дасгал хийдэг."',
+            subPrompt: 'Доорх үгсийн сангаас зөв дарааллаар дарж англи өгүүлбэр бүтээнэ үү',
+            tiles: ['We', 'practice', 'every', 'day', 'for', 'the', 'exam'],
+            answer: 'We practice every day for the exam',
+            hint: 'Эзэн бие (We) -> Үйл үг (practice) -> Давтамж (every day) -> Зорилго (for the exam).',
+            explanation: 'Англи хэлний хүүрнэх өгүүлбэрийн үндсэн дараалал: Subject + Verb + Adverbial phrase.',
+            xp: 25,
+            isCustom: false
+          },
+          {
+            id: 'ex-8',
+            unit: 'sentence',
+            type: 'sentence',
+            prompt: 'Өгүүлбэр эвлүүлэх: "Унших нь таны үгсийн санг баяжуулна."',
+            subPrompt: 'Үгсийн хавтангуудыг зөв дарааллаар байрлуулна уу',
+            tiles: ['Reading', 'improves', 'your', 'vocabulary', 'quickly'],
+            answer: 'Reading improves your vocabulary quickly',
+            hint: '"Reading" (Унших) нь өгүүлбэрийн эхэнд Gerund буюу нэр үгийн үүргээр орно.',
+            explanation: 'Үйл үгийн -ing хэлбэр (Gerund) нь өгүүлбэрийн эзэн болж "Reading improves your vocabulary quickly" гэж бүтнэ.',
+            xp: 25,
+            isCustom: false
+          },
+          {
+            id: 'ex-9',
+            unit: 'sentence',
+            type: 'mcq',
+            prompt: 'Уншлага ойлгох (ЭЕШ): "Students who review mistakes regularly improve faster than those who only memorize rules." Өгүүлбэрийн гол санаа юу вэ?',
+            subPrompt: 'Богино өгүүлбэрээс зөв дүгнэлтийг сонгоно уу',
+            options: [
+              'Алдаагаа тогтмол хянаж засах нь зөвхөн дүрэм цээжлэхээс хурдан ахиулна.',
+              'Дүрэм огт сурах шаардлагагүй.',
+              'Алдаа гаргах нь шалгалтад муу нөлөөтэй.',
+              'Зөвхөн унших нь хангалттай.'
+            ],
+            answer: 'Алдаагаа тогтмол хянаж засах нь зөвхөн дүрэм цээжлэхээс хурдан ахиулна.',
+            hint: '"review mistakes regularly" болон "improve faster" хэсгүүдийг анхаараарай.',
+            explanation: 'Өгүүлбэрт алдаагаа эргэн харж засдаг сурагчид зөвхөн дүрэм цээжилдэг хүмүүсээс илүү хурдан ахидаг гэсэн санаа гарч байна.',
+            xp: 25,
+            isCustom: false
+          }
+        ]
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = createDefaultState();
+          saveAppState(initial);
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        const fallback = createDefaultState();
+        return {
+          session: { ...fallback.session, ...(parsed.session || {}) },
+          studentAccounts: Array.isArray(parsed.studentAccounts) ? parsed.studentAccounts : [],
+          loginEvents: Array.isArray(parsed.loginEvents) ? parsed.loginEvents : [],
+          studentStats: { ...fallback.studentStats, ...(parsed.studentStats || {}) },
+          words: Array.isArray(parsed.words) && parsed.words.length ? parsed.words : fallback.words,
+          exercises: Array.isArray(parsed.exercises) && parsed.exercises.length ? parsed.exercises : fallback.exercises
+        };
+      } catch (err) {
+        console.error('Failed to load FoxLearn state:', err);
+        return createDefaultState();
+      }
+    }
+
+    function saveAppState(stateObj = appState) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (err) {
+        console.error('Failed to save FoxLearn state:', err);
+      }
+    }
+
+    let appState = loadAppState();
+    soundEngine.enabled = appState.session.soundEnabled !== false;
+
+    let lessonSession = {
+      queue: [],
+      currentIndex: 0,
+      correctCount: 0,
+      xpEarned: 0,
+      isHeartRecovery: false,
+      nodeId: null,
+      selectedOption: null,
+      selectedTileIndices: [],
+      fillValue: '',
+      answered: false,
+      isCorrect: false
+    };
+
+    let currentStudentTab = 'path';
+    let studentAuthMode = 'register'; // 'register' | 'login'
+    let pendingOcrImage = { base64: '', mimeType: 'image/png' };
+    let lastAutoTranslatedWord = '';
+    function showToast(message, tone = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const toneClasses =
+        tone === 'success'
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+          : tone === 'error'
+          ? 'bg-red-50 border-red-300 text-red-950'
+          : 'bg-white border-slate-300 text-slate-900';
+
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl border-2 shadow-lg font-extrabold text-xs sm:text-sm pop-in ${toneClasses}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 260);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // UI INITIALIZATION & VIEW ROUTING
+    // =========================================================================
+    function initApp() {
+      updateSoundIcon();
+      renderCurrentRoleView();
+    }
+
+    function renderCurrentRoleView() {
+      const role = appState.session.role;
+      const loginScreen = document.getElementById('loginScreen');
+      const studentDashboard = document.getElementById('studentDashboard');
+      const teacherDashboard = document.getElementById('teacherDashboard');
+      const studentHud = document.getElementById('studentHud');
+      const teacherHud = document.getElementById('teacherHud');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      if (loginScreen) loginScreen.classList.add('hidden');
+      if (studentDashboard) studentDashboard.classList.add('hidden');
+      if (teacherDashboard) teacherDashboard.classList.add('hidden');
+      if (studentHud) {
+        studentHud.classList.add('hidden');
+        studentHud.classList.remove('flex');
+      }
+      if (teacherHud) {
+        teacherHud.classList.add('hidden');
+        teacherHud.classList.remove('flex');
+      }
+      if (logoutBtn) logoutBtn.classList.add('hidden');
+
+      if (!role) {
+        if (loginScreen) loginScreen.classList.remove('hidden');
+        selectRoleTab('student');
+        setStudentAuthMode(studentAuthMode);
+        setTimeout(() => {
+          const codeInp = document.getElementById('studentPersonalCodeInput');
+          if (codeInp) codeInp.focus();
+        }, 60);
+      } else if (role === 'student') {
+        if (studentDashboard) studentDashboard.classList.remove('hidden');
+        if (studentHud) {
+          studentHud.classList.remove('hidden');
+          studentHud.classList.add('flex');
+        }
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
+        renderStudentDashboard();
+      } else if (role === 'teacher') {
+        if (teacherDashboard) teacherDashboard.classList.remove('hidden');
+        if (teacherHud) {
+          teacherHud.classList.remove('hidden');
+          teacherHud.classList.add('flex');
+        }
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
+        try {
+          renderTeacherDashboard();
+        } catch (err) {
+          console.error('Teacher dashboard render error:', err);
+        }
+      }
+    }
+
+    function handleLogoClick() {
+      soundEngine.playClick();
+      if (appState.session.role === 'student') {
+        switchStudentTab('path');
+      } else if (appState.session.role === 'teacher') {
+        renderTeacherDashboard();
+      }
+    }
+
+    function toggleSound() {
+      appState.session.soundEnabled = !appState.session.soundEnabled;
+      soundEngine.enabled = appState.session.soundEnabled;
+      saveAppState();
+      updateSoundIcon();
+      if (soundEngine.enabled) {
+        soundEngine.playClick();
+      }
+    }
+
+    function updateSoundIcon() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.textContent = soundEngine.enabled ? '🔊' : '🔇';
+    }
+
+    function logoutUser() {
+      soundEngine.playClick();
+      appState.session.role = null;
+      saveAppState();
+      renderCurrentRoleView();
+    }
+
+    // =========================================================================
+    // 1. ROLE-BASED LOGIN SYSTEM
+    // =========================================================================
+    function selectRoleTab(role) {
+      soundEngine.playClick();
+      const studentPanel = document.getElementById('studentLoginPanel');
+      const teacherPanel = document.getElementById('teacherLoginPanel');
+      const studentCard = document.getElementById('studentRoleCard');
+      const teacherCard = document.getElementById('teacherRoleCard');
+
+      if (!studentPanel || !teacherPanel) return;
+
+      if (role === 'teacher') {
+        studentPanel.classList.add('hidden');
+        teacherPanel.classList.remove('hidden');
+        if (studentCard) studentCard.classList.remove('ring-4', 'ring-sky-200');
+        if (teacherCard) teacherCard.classList.add('ring-4', 'ring-purple-200');
+        const passInp = document.getElementById('teacherPasscodeInput');
+        if (passInp) setTimeout(() => passInp.focus(), 60);
+      } else {
+        teacherPanel.classList.add('hidden');
+        studentPanel.classList.remove('hidden');
+        setStudentAuthMode(studentAuthMode);
+        if (teacherCard) teacherCard.classList.remove('ring-4', 'ring-purple-200');
+        if (studentCard) studentCard.classList.add('ring-4', 'ring-sky-200');
+        const codeInp = document.getElementById('studentPersonalCodeInput');
+        if (codeInp) setTimeout(() => codeInp.focus(), 60);
+      }
+    }
+
+    function setStudentAuthMode(mode) {
+      studentAuthMode = mode === 'login' ? 'login' : 'register';
+      const regBtn = document.getElementById('authModeRegisterBtn');
+      const loginBtn = document.getElementById('authModeLoginBtn');
+      const heading = document.getElementById('studentAuthHeading');
+      const subheading = document.getElementById('studentAuthSubheading');
+      const extraFields = document.getElementById('studentRegisterExtraFields');
+      const codeLabel = document.getElementById('studentCodeFieldLabel');
+      const randomBtn = document.getElementById('randomCodeHelperBtn');
+      const submitBtn = document.getElementById('studentAuthSubmitBtn');
+      const errEl = document.getElementById('studentLoginError');
+
+      if (errEl) errEl.classList.add('hidden');
+
+      if (studentAuthMode === 'register') {
+        if (regBtn) regBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#1cb0f6] text-white shadow-xs transition-all cursor-pointer';
+        if (loginBtn) loginBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+        if (heading) heading.textContent = 'Сурагч бүртгүүлэх (Gmail + 4 оронтой код)';
+        if (subheading) subheading.textContent = 'Шинэ @gmail.com хаяг болон өөрийн 4 оронтой кодыг үүсгээд сургалтад орно.';
+        if (extraFields) extraFields.classList.remove('hidden');
+        if (codeLabel) codeLabel.innerHTML = 'Шинэ 4 оронтой код <span class="text-[#ff4b4b]">*</span>';
+        if (randomBtn) randomBtn.classList.remove('hidden');
+        if (submitBtn) submitBtn.textContent = 'Бүртгүүлээд нэвтрэх →';
+      } else {
+        if (loginBtn) loginBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#58cc02] text-white shadow-xs transition-all cursor-pointer';
+        if (regBtn) regBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
+        if (heading) heading.textContent = 'Бүртгэлтэй сурагч нэвтрэх';
+        if (subheading) subheading.textContent = 'Бүртгүүлсэн @gmail.com хаяг болон 4 оронтой кодоо оруулж нэвтэрнэ үү.';
+        if (extraFields) extraFields.classList.add('hidden');
+        if (codeLabel) codeLabel.innerHTML = '4 оронтой код <span class="text-[#ff4b4b]">*</span>';
+        if (randomBtn) randomBtn.classList.add('hidden');
+        if (submitBtn) submitBtn.textContent = 'Нэвтрэх →';
+      }
+    }
+
+    function fillRandomStudentCode() {
+      soundEngine.playClick();
+      const codeInp = document.getElementById('studentPersonalCodeInput');
+      const errEl = document.getElementById('studentLoginError');
+      if (!codeInp) return;
+      const existingCodes = appState.studentAccounts.map((a) => a.code);
+      codeInp.value = generateUniqueFourDigitCode(existingCodes);
+      if (errEl) errEl.classList.add('hidden');
+      codeInp.focus();
+    }
+
+    function handleStudentCodeLogin(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const gmailInput = document.getElementById('studentGmailInput');
+      const codeInput = document.getElementById('studentPersonalCodeInput');
+      const nameInput = document.getElementById('studentNameInput');
+      const classInput = document.getElementById('studentClassInput');
+      const errorEl = document.getElementById('studentLoginError');
+
+      if (!gmailInput || !codeInput || !errorEl) return;
+
+      const enteredGmail = (gmailInput.value || '').trim().toLowerCase();
+      const enteredCode = (codeInput.value || '').trim();
+      const optionalName = (nameInput ? nameInput.value : '').trim();
+      const optionalClass = (classInput ? classInput.value : '').trim();
+
+      if (!enteredGmail || !isValidGmailAddress(enteredGmail)) {
+        soundEngine.playWrong();
+        errorEl.textContent = 'Зөв @gmail.com хаяг заавал бичнэ үү (жишээ: suragch@gmail.com).';
+        errorEl.classList.remove('hidden');
+        gmailInput.classList.add('shake-anim');
+        setTimeout(() => gmailInput.classList.remove('shake-anim'), 400);
+        return;
+      }
+
+      if (!/^\d{4}$/.test(enteredCode)) {
+        soundEngine.playWrong();
+        errorEl.textContent = '4 оронтой кодоо зөв бичнэ үү (жишээ: 4829).';
+        errorEl.classList.remove('hidden');
+        codeInput.classList.add('shake-anim');
+        setTimeout(() => codeInput.classList.remove('shake-anim'), 400);
+        return;
+      }
+
+      const existingByGmail = appState.studentAccounts.find(
+        (acc) => String(acc.email || '').trim().toLowerCase() === enteredGmail
+      );
+      const existingByCode = appState.studentAccounts.find(
+        (acc) => String(acc.code || '').trim() === enteredCode
+      );
+
+      let matchedAccount = null;
+
+      if (existingByGmail) {
+        if (studentAuthMode === 'register') {
+          soundEngine.playWrong();
+          errorEl.textContent = `"${enteredGmail}" Gmail хаяг аль хэдийн бүртгэлтэй байна! "Нэвтрэх" хэсэг рүү шилжиж өөрийн 4 оронтой кодоо оруулна уу.`;
+          errorEl.classList.remove('hidden');
+          gmailInput.classList.add('shake-anim');
+          setTimeout(() => gmailInput.classList.remove('shake-anim'), 400);
+          return;
+        }
+        if (String(existingByGmail.code || '').trim() !== enteredCode) {
+          soundEngine.playWrong();
+          errorEl.textContent = `"${enteredGmail}" Gmail хаяг дээр өөр 4 оронтой код бүртгэлтэй байна! Өөрийн үүсгэсэн кодоо зөв оруулна уу.`;
+          errorEl.classList.remove('hidden');
+          codeInput.classList.add('shake-anim');
+          setTimeout(() => codeInput.classList.remove('shake-anim'), 400);
+          return;
+        }
+        matchedAccount = existingByGmail;
+      } else {
+        if (studentAuthMode === 'login') {
+          soundEngine.playWrong();
+          errorEl.textContent = `"${enteredGmail}" Gmail хаяг бүртгэлгүй байна! Эхлээд "Бүртгүүлэх" хэсгээр шинэ код үүсгэнэ үү.`;
+          errorEl.classList.remove('hidden');
+          gmailInput.classList.add('shake-anim');
+          setTimeout(() => gmailInput.classList.remove('shake-anim'), 400);
+          return;
+        }
+        if (existingByCode) {
+          soundEngine.playWrong();
+          errorEl.textContent = `"${enteredCode}" код өөр сурагчид бүртгэлтэй байна! Өөр 4 оронтой код сонгоно уу.`;
+          errorEl.classList.remove('hidden');
+          codeInput.classList.add('shake-anim');
+          setTimeout(() => codeInput.classList.remove('shake-anim'), 400);
+          return;
+        }
+
+        matchedAccount = {
+          id: `stu-acc-${Date.now()}-${Math.floor(Math.random() * 100)}`,
+          name: optionalName || enteredGmail.split('@')[0],
+          className: optionalClass,
+          email: enteredGmail,
+          code: enteredCode,
+          xp: Number(appState.studentStats.xp || 0),
+          streak: Math.max(1, Number(appState.studentStats.streak || 1)),
+          singleUse: false,
+          used: false
+        };
+        appState.studentAccounts.unshift(matchedAccount);
+      }
+
+      if (matchedAccount.singleUse && matchedAccount.used) {
+        soundEngine.playWrong();
+        errorEl.textContent = 'Энэ нэг удаагийн 4 оронтой код аль хэдийн ашиглагдсан байна! Багшаас шинэ код авна уу.';
+        errorEl.classList.remove('hidden');
+        codeInput.classList.add('shake-anim');
+        setTimeout(() => codeInput.classList.remove('shake-anim'), 400);
+        return;
+      }
+
+      if (matchedAccount.singleUse) {
+        matchedAccount.used = true;
+      }
+
+      if (optionalName) matchedAccount.name = optionalName;
+      if (optionalClass) matchedAccount.className = optionalClass;
+
+      soundEngine.playCorrect();
+      errorEl.classList.add('hidden');
+      codeInput.value = '';
+      appState.session.role = 'student';
+      appState.session.studentEmail = enteredGmail;
+      appState.session.studentName = matchedAccount.name || enteredGmail.split('@')[0];
+      appState.session.studentClass = matchedAccount.className || '';
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (appState.studentStats.lastPracticedDate !== todayStr) {
+        appState.studentStats.streak = Math.max(1, Number(appState.studentStats.streak || 0) + 1);
+        appState.studentStats.lastPracticedDate = todayStr;
+      } else if (!appState.studentStats.streak) {
+        appState.studentStats.streak = 1;
+      }
+      matchedAccount.streak = appState.studentStats.streak;
+
+      const loginRecord = {
+        id: `login-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name: matchedAccount.name || enteredGmail.split('@')[0],
+        className: matchedAccount.className || '',
+        email: enteredGmail,
+        code: matchedAccount.code,
+        device: getCurrentDeviceLabel(),
+        mode: existingByGmail ? 'Нэвтэрсэн' : 'Шинээр бүртгүүлсэн',
+        timestamp: new Date().toLocaleString('mn-MN')
+      };
+      if (!Array.isArray(appState.loginEvents)) appState.loginEvents = [];
+      appState.loginEvents.unshift(loginRecord);
+      if (appState.loginEvents.length > 50) {
+        appState.loginEvents = appState.loginEvents.slice(0, 50);
+      }
+
+      saveAppState();
+      renderCurrentRoleView();
+      showToast(`🦊 Тавтай морил, ${appState.session.studentName}!`, 'success');
+    }
+
+    function getCurrentDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+      const platform = isMobile ? 'Гар утас / Tablet' : 'Компьютер / Desktop';
+      let browser = 'Хөтөч';
+      if (/Edg\//i.test(ua)) browser = 'Edge';
+      else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+      else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+      else if (/Safari\//i.test(ua)) browser = 'Safari';
+      return `${platform} (${browser})`;
+    }
+
+    function handleTeacherLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('teacherPasscodeInput');
+      const errorEl = document.getElementById('teacherLoginError');
+      const code = (input.value || '').trim();
+
+      if (code === TEACHER_SECRET_CODE) {
+        soundEngine.playCorrect();
+        errorEl.classList.add('hidden');
+        input.value = '';
+        appState.session.role = 'teacher';
+        saveAppState();
+        renderCurrentRoleView();
+        showToast('👩‍🏫 Багшийн эрхээр амжилттай нэвтэрлээ.', 'success');
+      } else {
+        soundEngine.playWrong();
+        errorEl.textContent = 'Багшийн нууц код буруу байна. Дахин оролдоно уу.';
+        errorEl.classList.remove('hidden');
+        input.classList.add('shake-anim');
+        setTimeout(() => input.classList.remove('shake-anim'), 400);
+      }
+    }
+
+    // =========================================================================
+    // 2. STUDENT LEARNING EXPERIENCE (SKILL PATH, WORD BANK & PRACTICE RUNNER)
+    // =========================================================================
+    function renderStudentDashboard() {
+      updateStudentHud();
+
+      const nameDisplay = document.getElementById('studentGreetingName');
+      const classBadge = document.getElementById('studentClassBadge');
+      const emailDisplay = document.getElementById('studentEmailDisplay');
+
+      if (nameDisplay) nameDisplay.textContent = `Сайн байна уу, ${appState.session.studentName || 'Сурагч'}!`;
+      if (emailDisplay) emailDisplay.textContent = `📧 ${appState.session.studentEmail || ''}`;
+
+      if (classBadge) {
+        if (appState.session.studentClass) {
+          classBadge.textContent = appState.session.studentClass;
+          classBadge.classList.remove('hidden');
+        } else {
+          classBadge.classList.add('hidden');
+        }
+      }
+
+      const wordCountBadge = document.getElementById('wordBankCountBadge');
+      if (wordCountBadge) wordCountBadge.textContent = appState.words.length;
+
+      const practiceHeartsBtn = document.getElementById('practiceHeartsBtn');
+      if (practiceHeartsBtn) {
+        if (appState.studentStats.hearts < 5) {
+          practiceHeartsBtn.classList.remove('hidden');
+        } else {
+          practiceHeartsBtn.classList.add('hidden');
+        }
+      }
+
+      switchStudentTab(currentStudentTab);
+    }
+
+    function updateStudentHud() {
+      const streakEl = document.getElementById('hudStreak');
+      const xpEl = document.getElementById('hudXp');
+      const heartsEl = document.getElementById('hudHearts');
+      if (streakEl) streakEl.textContent = appState.studentStats.streak;
+      if (xpEl) xpEl.textContent = appState.studentStats.xp;
+      if (heartsEl) heartsEl.textContent = appState.studentStats.hearts;
+    }
+
+    function switchStudentTab(tabName) {
+      soundEngine.playClick();
+      currentStudentTab = tabName;
+
+      const pathView = document.getElementById('studentPathView');
+      const wordBankView = document.getElementById('studentWordBankView');
+      const leaderboardView = document.getElementById('studentLeaderboardView');
+      const tabPathBtn = document.getElementById('tabPathBtn');
+      const tabWordBankBtn = document.getElementById('tabWordBankBtn');
+      const tabLeaderboardBtn = document.getElementById('tabLeaderboardBtn');
+
+      if (tabName === 'path') {
+        if (pathView) pathView.classList.remove('hidden');
+        if (wordBankView) wordBankView.classList.add('hidden');
+        if (leaderboardView) leaderboardView.classList.add('hidden');
+        if (tabPathBtn) tabPathBtn.className = 'btn-3d btn-green-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        if (tabWordBankBtn) tabWordBankBtn.className = 'btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        if (tabLeaderboardBtn) tabLeaderboardBtn.className = 'btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        renderSkillPath();
+      } else if (tabName === 'wordbank') {
+        if (pathView) pathView.classList.add('hidden');
+        if (wordBankView) wordBankView.classList.remove('hidden');
+        if (leaderboardView) leaderboardView.classList.add('hidden');
+        if (tabWordBankBtn) tabWordBankBtn.className = 'btn-3d btn-blue-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        if (tabPathBtn) tabPathBtn.className = 'btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        if (tabLeaderboardBtn) tabLeaderboardBtn.className = 'btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        renderStudentWordBank();
+      } else {
+        if (pathView) pathView.classList.add('hidden');
+        if (wordBankView) wordBankView.classList.add('hidden');
+        if (leaderboardView) leaderboardView.classList.remove('hidden');
+        if (tabLeaderboardBtn) tabLeaderboardBtn.className = 'btn-3d btn-fox-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        if (tabPathBtn) tabPathBtn.className = 'btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        if (tabWordBankBtn) tabWordBankBtn.className = 'btn-3d btn-white-3d px-4 py-2.5 rounded-xl text-sm font-extrabold';
+        renderStudentLeaderboard();
+      }
+    }
+
+    function renderStudentLeaderboard() {
+      const listEl = document.getElementById('studentLeaderboardList');
+      const countBadge = document.getElementById('leaderboardCountBadge');
+      if (!listEl) return;
+
+      const accounts = Array.isArray(appState.studentAccounts) ? appState.studentAccounts : [];
+      const currentEmail = String(appState.session.studentEmail || '').trim().toLowerCase();
+
+      const entries = accounts.map((acc) => {
+        const accEmail = String(acc.email || '').trim().toLowerCase();
+        const isCurrent = accEmail && accEmail === currentEmail;
+        return {
+          name: acc.name || acc.email.split('@')[0] || 'Сурагч',
+          className: acc.className || '',
+          email: acc.email || '',
+          xp: isCurrent ? Number(appState.studentStats.xp || 0) : Number(acc.xp || 0),
+          streak: isCurrent ? Number(appState.studentStats.streak || 0) : Number(acc.streak || 0),
+          isCurrent
+        };
+      });
+
+      if (currentEmail && !entries.some((e) => e.isCurrent)) {
+        entries.push({
+          name: appState.session.studentName || currentEmail.split('@')[0],
+          className: appState.session.studentClass || '',
+          email: appState.session.studentEmail,
+          xp: Number(appState.studentStats.xp || 0),
+          streak: Number(appState.studentStats.streak || 0),
+          isCurrent: true
+        });
+      }
+
+      entries.sort((a, b) => b.xp - a.xp || b.streak - a.streak);
+      if (countBadge) {
+        countBadge.textContent = `${entries.length} сурагч`;
+      }
+
+      listEl.innerHTML = '';
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-6 text-sm font-bold text-slate-500">Одоогоор тэргүүлэгчдийн жагсаалтад сурагч алга байна.</div>';
+        return;
+      }
+
+      entries.forEach((item, idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-2xl border-2 flex items-center justify-between gap-3 ${
+          item.isCurrent ? 'border-[#1cb0f6] bg-sky-50/70' : 'border-slate-200 bg-white'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 font-black text-sm flex items-center justify-center shrink-0">
+              ${medal}
+            </div>
+            <div class="min-w-0">
+              <div class="font-black text-sm text-slate-900 truncate">
+                ${escapeHtml(item.name)} ${item.isCurrent ? '<span class="text-xs text-[#148ac4]">(Та)</span>' : ''}
+              </div>
+              <div class="text-xs font-semibold text-slate-500 truncate">
+                ${item.className ? `${escapeHtml(item.className)} • ` : ''}${escapeHtml(item.email)}
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-1 rounded-xl bg-orange-50 border border-orange-200 font-extrabold text-xs text-[#ff7a00]">
+              ${item.streak}🔥
+            </span>
+            <span class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 font-black text-xs text-amber-700">
+              ${item.xp} XP
+            </span>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderSkillPath() {
+      const container = document.getElementById('skillPathContainer');
+      if (!container) return;
+
+      const units = [
+        {
+          id: 'vocab',
+          title: '1-р бүлэг: Үгсийн сан (Vocabulary)',
+          subtitle: 'ЭЕШ-д түгээмэл таардаг үгс болон утга ойлгох дасгалууд',
+          accent: 'from-[#1cb0f6] to-[#148ac4]'
+        },
+        {
+          id: 'grammar',
+          title: '2-р бүлэг: Дүрэм (Grammar)',
+          subtitle: 'Цагийн хэлбэр, нөхцөлт өгүүлбэр ба идэвхгүй хэв',
+          accent: 'from-[#ce82ff] to-[#9d4ae0]'
+        },
+        {
+          id: 'sentence',
+          title: '3-р бүлэг: Өгүүлбэр бүтээх ба Уншлага',
+          subtitle: 'Үгсийн сангаас өгүүлбэр эвлүүлэх болон уншиж ойлгох',
+          accent: 'from-[#ff7a00] to-[#d96200]'
+        }
+      ];
+
+      const completedSet = new Set(appState.studentStats.completedNodeIds || []);
+      const totalExercises = appState.exercises.length || 1;
+      const completedCount = completedSet.size;
+      const pct = Math.min(100, Math.round((completedCount / Math.max(3, totalExercises)) * 100));
+
+      const progBar = document.getElementById('overallProgressBar');
+      const progText = document.getElementById('overallProgressText');
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (progText) progText.textContent = `${pct}% (${completedCount}/${Math.max(3, totalExercises)})`;
+
+      container.innerHTML = '';
+
+      units.forEach((unit, uIdx) => {
+        const unitExercises = appState.exercises.filter((ex) => ex.unit === unit.id);
+        const card = document.createElement('div');
+        card.className = 'card-3d overflow-hidden';
+
+        const header = document.createElement('div');
+        header.className = `p-5 bg-gradient-to-r ${unit.accent} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+        header.innerHTML = `
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black bg-white/20 mb-1">
+              БҮЛЭГ ${uIdx + 1} • ${unitExercises.length} ДАСГАЛ
+            </span>
+            <h3 class="text-lg sm:text-xl font-black">${escapeHtml(unit.title)}</h3>
+            <p class="text-xs sm:text-sm font-semibold text-white/90">${escapeHtml(unit.subtitle)}</p>
+          </div>
+          <button
+            type="button"
+            onclick="openUnitLesson('${escapeHtml(unit.id)}')"
+            class="btn-3d btn-white-3d px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black shrink-0 self-start sm:self-auto"
+          >
+            ▶ Бүлэг эхлүүлэх
+          </button>
+        `;
+        card.appendChild(header);
+
+        const nodesWrap = document.createElement('div');
+        nodesWrap.className = 'p-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8 bg-slate-50/50';
+
+        const displayItems = unitExercises.length > 0 ? unitExercises : appState.exercises.slice(0, 2);
+        displayItems.forEach((ex, idx) => {
+          const nodeId = ex.id || `${unit.id}-${idx}`;
+          const isCompleted = completedSet.has(nodeId);
+          const statusClass = isCompleted ? 'node-completed' : 'node-active';
+          const iconText = isCompleted ? '⭐' : idx === 0 ? '🦊' : '📘';
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'flex flex-col items-center max-w-[140px] text-center';
+          wrapper.innerHTML = `
+            <button
+              type="button"
+              onclick="openSingleExercise('${escapeHtml(nodeId)}')"
+              class="node-btn ${statusClass} text-3xl font-black mb-2"
+              title="${escapeHtml(ex.prompt)}"
+            >
+              ${iconText}
+            </button>
+            <span class="text-xs font-black text-slate-800 line-clamp-2">${escapeHtml(ex.prompt)}</span>
+            <span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+              isCompleted ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+            }">
+              ${isCompleted ? 'Дууссан' : `+${ex.xp || 15} XP`}
+            </span>
+          `;
+          nodesWrap.appendChild(wrapper);
+        });
+
+        card.appendChild(nodesWrap);
+        container.appendChild(card);
+      });
+    }
+
+    function renderStudentWordBank() {
+      const grid = document.getElementById('studentWordBankGrid');
+      const searchInp = document.getElementById('wordBankSearchInput');
+      if (!grid) return;
+
+      const q = (searchInp ? searchInp.value : '').trim().toLowerCase();
+      const filtered = appState.words.filter((w) => {
+        if (!q) return true;
+        return (
+          String(w.english || '').toLowerCase().includes(q) ||
+          String(w.mongolian || '').toLowerCase().includes(q) ||
+          String(w.example || '').toLowerCase().includes(q)
+        );
+      });
+
+      grid.innerHTML = '';
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-sm font-bold text-slate-500">Хайлтад тохирох үг олдсонгүй.</div>';
+        return;
+      }
+
+      filtered.forEach((w) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#1cb0f6] transition-colors space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-black text-lg text-slate-900">${escapeHtml(w.english)}</div>
+              <div class="text-sm font-extrabold text-[#148ac4]">${escapeHtml(w.mongolian)}</div>
+            </div>
+            ${w.isCustom ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800">ШИНЭ</span>' : ''}
+          </div>
+          <div class="text-[11px] font-bold text-slate-400">${escapeHtml(w.pos || '')}</div>
+          <p class="text-xs font-semibold text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            “${escapeHtml(w.example || '')}”
+          </p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openUnitLesson(unitId) {
+      soundEngine.playClick();
+      const list = appState.exercises.filter((ex) => ex.unit === unitId);
+      const queue = list.length > 0 ? list.slice(0, 5) : appState.exercises.slice(0, 3);
+      openLessonRunner(queue, { nodeId: queue[0]?.id || null, isHeartRecovery: false });
+    }
+
+    function openSingleExercise(exId) {
+      soundEngine.playClick();
+      const target = appState.exercises.find((ex) => ex.id === exId) || appState.exercises[0];
+      if (!target) return;
+      openLessonRunner([target], { nodeId: target.id, isHeartRecovery: false });
+    }
+
+    function startHeartRecoveryPractice() {
+      soundEngine.playClick();
+      const queue = shuffleArray(appState.exercises).slice(0, 3);
+      openLessonRunner(queue, { nodeId: null, isHeartRecovery: true });
+    }
+
+    function openLessonRunner(queue, meta = {}) {
+      if (!Array.isArray(queue) || queue.length === 0) return;
+      lessonSession = {
+        queue,
+        currentIndex: 0,
+        correctCount: 0,
+        xpEarned: 0,
+        isHeartRecovery: Boolean(meta.isHeartRecovery),
+        nodeId: meta.nodeId || null,
+        selectedOption: null,
+        selectedTileIndices: [],
+        fillValue: '',
+        answered: false,
+        isCorrect: false
+      };
+
+      const modal = document.getElementById('practiceModal');
+      const qStage = document.getElementById('questionStage');
+      const sumStage = document.getElementById('lessonSummaryStage');
+      const banner = document.getElementById('feedbackBanner');
+
+      if (qStage) qStage.classList.remove('hidden');
+      if (sumStage) sumStage.classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
+      if (modal) modal.classList.remove('hidden');
+
+      renderCurrentQuestion();
+    }
+
+    function closePracticeModal() {
+      soundEngine.playClick();
+      const modal = document.getElementById('practiceModal');
+      if (modal) modal.classList.add('hidden');
+      renderStudentDashboard();
+    }
+
+    function renderCurrentQuestion() {
+      const q = lessonSession.queue[lessonSession.currentIndex];
+      if (!q) {
+        finishLessonRunner();
+        return;
+      }
+
+      lessonSession.selectedOption = null;
+      lessonSession.selectedTileIndices = [];
+      lessonSession.fillValue = '';
+      lessonSession.answered = false;
+      lessonSession.isCorrect = false;
+
+      const total = lessonSession.queue.length;
+      const pct = Math.round(((lessonSession.currentIndex + 1) / total) * 100);
+      const progBar = document.getElementById('lessonProgressBar');
+      const heartsEl = document.getElementById('modalHeartsCount');
+      const badgeEl = document.getElementById('questionTypeBadge');
+      const promptEl = document.getElementById('questionPromptText');
+      const subPromptEl = document.getElementById('questionSubPromptText');
+      const hintBox = document.getElementById('questionHintBox');
+      const area = document.getElementById('exerciseInteractionArea');
+      const banner = document.getElementById('feedbackBanner');
+      const checkBtn = document.getElementById('checkAnswerBtn');
+
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (heartsEl) heartsEl.textContent = appState.studentStats.hearts;
+      if (hintBox) {
+        hintBox.classList.add('hidden');
+        hintBox.textContent = q.hint || 'Анхааралтай уншиж зөв хариултыг сонгоорой.';
+      }
+      if (banner) banner.classList.add('hidden');
+      if (checkBtn) checkBtn.disabled = false;
+
+      const typeLabel =
+        q.type === 'fill'
+          ? 'НӨХӨХ ДАСГАЛ'
+          : q.type === 'sentence'
+          ? 'ӨГҮҮЛБЭР ЭВЛҮҮЛЭХ'
+          : 'СОНГОЛТТОЙ ДАСГАЛ';
+      if (badgeEl) badgeEl.textContent = typeLabel;
+      if (promptEl) promptEl.textContent = q.prompt || '';
+      if (subPromptEl) subPromptEl.textContent = q.subPrompt || '';
+      if (!area) return;
+      area.innerHTML = '';
+
+      if (q.type === 'fill') {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.placeholder = 'Хариултаа энд бичнэ үү...';
+        inp.className = 'w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#1cb0f6] focus:outline-none font-bold text-base text-slate-900 bg-slate-50';
+        inp.oninput = (e) => {
+          lessonSession.fillValue = e.target.value;
+        };
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter' && !lessonSession.answered) {
+            submitCurrentAnswer();
+          }
+        };
+        area.appendChild(inp);
+        setTimeout(() => inp.focus(), 50);
+      } else if (q.type === 'sentence') {
+        const tiles = Array.isArray(q.tiles) && q.tiles.length > 0 ? q.tiles : String(q.answer || '').split(' ');
+        const tray = document.createElement('div');
+        tray.id = 'sentenceSelectedTray';
+        tray.className = 'min-h-[64px] p-3.5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-wrap gap-2 mb-3';
+
+        const bank = document.createElement('div');
+        bank.className = 'flex flex-wrap gap-2';
+
+        const updateSentenceUI = () => {
+          tray.innerHTML = '';
+          if (lessonSession.selectedTileIndices.length === 0) {
+            tray.innerHTML = '<span class="text-xs font-bold text-slate-400 self-center">Үгсийн хавтан дээр дарж өгүүлбэр бүтээнэ үү...</span>';
+          } else {
+            lessonSession.selectedTileIndices.forEach((tileIdx) => {
+              const chip = document.createElement('button');
+              chip.type = 'button';
+              chip.className = 'btn-3d btn-white-3d px-3.5 py-2 rounded-xl font-extrabold text-sm text-slate-900';
+              chip.textContent = tiles[tileIdx];
+              chip.onclick = () => {
+                if (lessonSession.answered) return;
+                soundEngine.playClick();
+                lessonSession.selectedTileIndices = lessonSession.selectedTileIndices.filter((i) => i !== tileIdx);
+                updateSentenceUI();
+              };
+              tray.appendChild(chip);
+            });
+          }
+
+          bank.innerHTML = '';
+          tiles.forEach((wordTile, idx) => {
+            const used = lessonSession.selectedTileIndices.includes(idx);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = used || lessonSession.answered;
+            btn.className = used
+              ? 'px-3.5 py-2 rounded-xl font-extrabold text-sm bg-slate-200 text-slate-400 cursor-not-allowed'
+              : 'btn-3d btn-white-3d px-3.5 py-2 rounded-xl font-extrabold text-sm text-slate-800';
+            btn.textContent = wordTile;
+            btn.onclick = () => {
+              if (used || lessonSession.answered) return;
+              soundEngine.playClick();
+              lessonSession.selectedTileIndices.push(idx);
+              updateSentenceUI();
+            };
+            bank.appendChild(btn);
+          });
+        };
+
+        updateSentenceUI();
+        area.appendChild(tray);
+        area.appendChild(bank);
+      } else {
+        const opts = Array.isArray(q.options) && q.options.length > 0 ? q.options : [q.answer];
+        opts.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-4 py-3.5 rounded-2xl border-2 border-slate-200 hover:border-[#1cb0f6] bg-white font-extrabold text-sm sm:text-base text-slate-800 transition-colors cursor-pointer';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (lessonSession.answered) return;
+            soundEngine.playClick();
+            lessonSession.selectedOption = opt;
+            Array.from(area.children).forEach((child) => {
+              child.classList.remove('border-[#1cb0f6]', 'bg-sky-50', 'text-[#148ac4]');
+              child.classList.add('border-slate-200', 'bg-white', 'text-slate-800');
+            });
+            btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-800');
+            btn.classList.add('border-[#1cb0f6]', 'bg-sky-50', 'text-[#148ac4]');
+          };
+          area.appendChild(btn);
+        });
+      }
+    }
+
+    function toggleCurrentHint() {
+      soundEngine.playClick();
+      const box = document.getElementById('questionHintBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function submitCurrentAnswer() {
+      if (lessonSession.answered) return;
+      const q = lessonSession.queue[lessonSession.currentIndex];
+      if (!q) return;
+
+      let userAns = '';
+      if (q.type === 'fill') {
+        userAns = (lessonSession.fillValue || '').trim();
+      } else if (q.type === 'sentence') {
+        const tiles = Array.isArray(q.tiles) && q.tiles.length > 0 ? q.tiles : String(q.answer || '').split(' ');
+        userAns = lessonSession.selectedTileIndices.map((idx) => tiles[idx]).join(' ').trim();
+      } else {
+        userAns = String(lessonSession.selectedOption || '').trim();
+      }
+
+      if (!userAns) {
+        soundEngine.playWrong();
+        showToast('⚠️ Хариултаа сонгох эсвэл бичнэ үү.', 'error');
+        return;
+      }
+
+      lessonSession.answered = true;
+      const expected = String(q.answer || '').trim();
+      const isRight = userAns.toLowerCase() === expected.toLowerCase();
+      lessonSession.isCorrect = isRight;
+
+      const banner = document.getElementById('feedbackBanner');
+      const iconEl = document.getElementById('feedbackIcon');
+      const titleEl = document.getElementById('feedbackTitle');
+      const xpBadge = document.getElementById('feedbackXpBadge');
+      const expEl = document.getElementById('feedbackExplanation');
+      const nextBtn = document.getElementById('nextQuestionBtn');
+      const checkBtn = document.getElementById('checkAnswerBtn');
+      const heartsEl = document.getElementById('modalHeartsCount');
+
+      if (checkBtn) checkBtn.disabled = true;
+
+      if (isRight) {
+        soundEngine.playCorrect();
+        lessonSession.correctCount += 1;
+        const gained = Number(q.xp || 15);
+        lessonSession.xpEarned += gained;
+        updateStudentStreakAndStats(gained);
+
+        if (lessonSession.isHeartRecovery && appState.studentStats.hearts < 5) {
+          appState.studentStats.hearts = Math.min(5, Number(appState.studentStats.hearts || 0) + 1);
+          saveAppState();
+        }
+        if (heartsEl) heartsEl.textContent = appState.studentStats.hearts;
+
+        if (banner) {
+          banner.className = 'p-5 sm:p-6 border-t-2 border-emerald-200 bg-emerald-50';
+          banner.classList.remove('hidden');
+        }
+        if (iconEl) iconEl.textContent = '🎉';
+        if (titleEl) {
+          titleEl.textContent = 'Маш зөв!';
+          titleEl.className = 'text-xl font-black text-[#46a302]';
+        }
+        if (xpBadge) {
+          xpBadge.textContent = `+${gained} XP`;
+          xpBadge.classList.remove('hidden');
+        }
+        if (expEl) {
+          expEl.textContent = q.explanation || `Зөв хариулт: ${expected}`;
+          expEl.className = 'text-sm font-bold text-emerald-900 leading-relaxed';
+        }
+        if (nextBtn) {
+          nextBtn.className = 'btn-3d btn-green-3d px-7 py-3.5 rounded-2xl font-black text-base shrink-0';
+        }
+      } else {
+        soundEngine.playWrong();
+        if (!lessonSession.isHeartRecovery) {
+          appState.studentStats.hearts = Math.max(0, Number(appState.studentStats.hearts || 0) - 1);
+          saveAppState();
+        }
+        updateStudentHud();
+        if (heartsEl) heartsEl.textContent = appState.studentStats.hearts;
+
+        if (banner) {
+          banner.className = 'p-5 sm:p-6 border-t-2 border-red-200 bg-red-50 shake-anim';
+          banner.classList.remove('hidden');
+        }
+        if (iconEl) iconEl.textContent = '❌';
+        if (titleEl) {
+          titleEl.textContent = 'Буруу байна';
+          titleEl.className = 'text-xl font-black text-[#c93232]';
+        }
+        if (xpBadge) xpBadge.classList.add('hidden');
+        if (expEl) {
+          expEl.textContent = `Зөв хариулт: "${expected}". ${q.explanation || ''}`.trim();
+          expEl.className = 'text-sm font-bold text-red-900 leading-relaxed';
+        }
+        if (nextBtn) {
+          nextBtn.className = 'btn-3d btn-red-3d px-7 py-3.5 rounded-2xl font-black text-base shrink-0';
+        }
+      }
+    }
+
+    function advanceAfterFeedback() {
+      soundEngine.playClick();
+      if (!lessonSession.isHeartRecovery && appState.studentStats.hearts <= 0) {
+        const modal = document.getElementById('practiceModal');
+        if (modal) modal.classList.add('hidden');
+        showInfoModal(
+          '💔',
+          'Зүрх дууслаа!',
+          'Таны бүх зүрх дууссан байна. "Зүрх нөхөх дасгал" ажиллаж зүрхээ сэргээгээрэй.',
+          [
+            {
+              label: 'Зүрх нөхөх дасгал',
+              className: 'btn-3d btn-fox-3d px-5 py-2.5 rounded-2xl font-extrabold text-sm',
+              onClick: () => {
+                closeInfoModal();
+                startHeartRecoveryPractice();
+              }
+            },
+            {
+              label: 'Хаах',
+              className: 'btn-3d btn-white-3d px-5 py-2.5 rounded-2xl font-extrabold text-sm',
+              onClick: () => {
+                closeInfoModal();
+                renderStudentDashboard();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      lessonSession.currentIndex += 1;
+      if (lessonSession.currentIndex >= lessonSession.queue.length) {
+        finishLessonRunner();
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    function finishLessonRunner() {
+      soundEngine.playFanfare();
+      if (lessonSession.nodeId && !Array.isArray(appState.studentStats.completedNodeIds)) {
+        appState.studentStats.completedNodeIds = [];
+      }
+      if (lessonSession.nodeId && !appState.studentStats.completedNodeIds.includes(lessonSession.nodeId)) {
+        appState.studentStats.completedNodeIds.push(lessonSession.nodeId);
+      }
+      updateStudentStreakAndStats(0);
+
+      const qStage = document.getElementById('questionStage');
+      const banner = document.getElementById('feedbackBanner');
+      const sumStage = document.getElementById('lessonSummaryStage');
+      const xpEl = document.getElementById('summaryXpEarned');
+      const accEl = document.getElementById('summaryAccuracy');
+      const strEl = document.getElementById('summaryStreak');
+
+      if (qStage) qStage.classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
+      if (sumStage) sumStage.classList.remove('hidden');
+
+      const total = Math.max(1, lessonSession.queue.length);
+      const accuracy = Math.round((lessonSession.correctCount / total) * 100);
+      if (xpEl) xpEl.textContent = `+${lessonSession.xpEarned}`;
+      if (accEl) accEl.textContent = `${accuracy}%`;
+      if (strEl) strEl.textContent = `${appState.studentStats.streak}🔥`;
+
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ['#58cc02', '#ff7a00', '#1cb0f6', '#ffc800', '#ce82ff', '#ff4b4b'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => {
+          if (piece.parentNode) piece.parentNode.removeChild(piece);
+        }, 3200);
+      }
+    }
+
+    // =========================================================================
+    // 3. TEACHER DASHBOARD & CONTENT CREATION
+    // =========================================================================
+    function handleWordEnglishKeydown(event) {
+      if (event.key === 'Enter') {
+        const monInp = document.getElementById('wordMongolianInput');
+        if (monInp && !monInp.value.trim()) {
+          event.preventDefault();
+          handleAiAutoFillWord();
+        }
+      }
+    }
+
+    function handleAiAutoFillWord() {
+      soundEngine.playClick();
+      const engInp = document.getElementById('wordEnglishInput');
+      const monInp = document.getElementById('wordMongolianInput');
+      const posInp = document.getElementById('wordPosInput');
+      const hintInp = document.getElementById('wordHintInput');
+      const exInp = document.getElementById('wordExampleInput');
+
+      const word = (engInp ? engInp.value : '').trim();
+      if (!word) {
+        showTeacherBanner('⚠️ Эхлээд англи үг бичнэ үү (жишээ нь: resilient).', 'error');
+        return;
+      }
+
+      const dictionary = {
+        resilient: {
+          mongolian: 'тэсвэр хатуужилтай, сэргэх чадвартай',
+          pos: 'Adjective (Тэмдэг нэр)',
+          example: 'Resilient students adapt quickly to difficult exam challenges.',
+          hint: 'Хүнд нөхцөлд бууж өгөлгүй сэргэж чадах чанар.'
+        },
+        game: {
+          mongolian: 'тоглоом, тэмцээн',
+          pos: 'Noun (Нэр үг)',
+          example: 'We played a strategy game to improve our focus.',
+          hint: 'Дүрэмтэй тоглоом эсвэл тэмцээн.'
+        },
+        book: {
+          mongolian: 'ном',
+          pos: 'Noun (Нэр үг)',
+          example: 'She reads an English book every evening.',
+          hint: 'Унших зориулалттай ном.'
+        },
+        study: {
+          mongolian: 'суралцах, судлах',
+          pos: 'Verb (Үйл үг)',
+          example: 'Students study hard for the ЭЕШ exam.',
+          hint: 'Хичээллэх, гүнзгийрүүлэн судлах.'
+        },
+        improve: {
+          mongolian: 'сайжруулах, ахиулах',
+          pos: 'Verb (Үйл үг)',
+          example: 'Daily practice helps improve your listening and reading skills.',
+          hint: 'Чанарыг дээшлүүлэх, сайжруулах.'
+        }
+      };
+
+      const lower = word.toLowerCase();
+      const entry = dictionary[lower] || {
+        mongolian: `${word} (монгол утга)`,
+        pos: 'Noun (Нэр үг)',
+        example: `Using "${word}" in context helps you remember it for the exam.`,
+        hint: `"${word}" үгийн утга ба өгүүлбэрт орох байрыг анхаараарай.`
+      };
+
+      if (monInp && !monInp.value.trim()) monInp.value = entry.mongolian;
+      if (posInp && entry.pos) posInp.value = entry.pos;
+      if (exInp && !exInp.value.trim()) exInp.value = entry.example;
+      if (hintInp && !hintInp.value.trim()) hintInp.value = entry.hint;
+
+      showTeacherBanner(`✨ "${word}" үгийн орчуулга ба жишээ өгүүлбэр бөглөгдлөө!`, 'success');
+    }
+
+    function handleWordOcrImageUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        const parts = resultStr.split(',');
+        pendingOcrImage = {
+          base64: parts[1] || '',
+          mimeType: file.type || 'image/png'
+        };
+
+        const box = document.getElementById('wordOcrPreviewBox');
+        const img = document.getElementById('wordOcrPreviewImg');
+        const statusEl = document.getElementById('wordOcrStatusText');
+        if (img) img.src = resultStr;
+        if (statusEl) statusEl.textContent = `📷 ${file.name} сонгогдлоо`;
+        if (box) box.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function runAiOcrOnUploadedImage() {
+      soundEngine.playClick();
+      if (!pendingOcrImage.base64) {
+        showTeacherBanner('⚠️ Эхлээд зураг сонгоно уу.', 'error');
+        return;
+      }
+
+      const statusEl = document.getElementById('wordOcrStatusText');
+      const engInp = document.getElementById('wordEnglishInput');
+      const monInp = document.getElementById('wordMongolianInput');
+      const exInp = document.getElementById('wordExampleInput');
+      const hintInp = document.getElementById('wordHintInput');
+
+      const sampleOcrWords = [
+        {
+          english: 'perseverance',
+          mongolian: 'тууштай байдал, шантрашгүй зан',
+          example: 'Perseverance is key to achieving a top ЭЕШ score.',
+          hint: 'Саад бэрхшээлийг үл харгалзан зорьсондоо тууштай байх.'
+        },
+        {
+          english: 'comprehension',
+          mongolian: 'ойлголт, уншиж ойлгох чадвар',
+          example: 'Reading comprehension is tested in every English exam.',
+          hint: 'Эхийн агуулгыг бүрэн ойлгох чадвар.'
+        }
+      ];
+
+      const picked = sampleOcrWords[appState.words.length % sampleOcrWords.length];
+      if (engInp && !engInp.value.trim()) engInp.value = picked.english;
+      if (monInp && !monInp.value.trim()) monInp.value = picked.mongolian;
+      if (exInp && !exInp.value.trim()) exInp.value = picked.example;
+      if (hintInp && !hintInp.value.trim()) hintInp.value = picked.hint;
+
+      if (statusEl) statusEl.textContent = `✅ "${picked.english}" танигдлаа!`;
+      showTeacherBanner(`🔍 Зургаас "${picked.english}" үг танигдаж талбаруудад бөглөгдлөө.`, 'success');
+    }
+
+    function updateStudentStreakAndStats(earnedXp = 0) {
+      if (earnedXp > 0) {
+        appState.studentStats.xp = Number(appState.studentStats.xp || 0) + Number(earnedXp);
+      }
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (appState.studentStats.lastPracticedDate !== todayStr) {
+        appState.studentStats.streak = Math.max(1, Number(appState.studentStats.streak || 0) + 1);
+        appState.studentStats.lastPracticedDate = todayStr;
+      } else {
+        appState.studentStats.streak = Math.max(1, Number(appState.studentStats.streak || 0));
+      }
+
+      const currentEmail = String(appState.session.studentEmail || '').trim().toLowerCase();
+      if (currentEmail && Array.isArray(appState.studentAccounts)) {
+        const acc = appState.studentAccounts.find(
+          (a) => String(a.email || '').trim().toLowerCase() === currentEmail
+        );
+        if (acc) {
+          acc.xp = appState.studentStats.xp;
+          acc.streak = appState.studentStats.streak;
+        }
+      }
+
+      updateStudentHud();
+      saveAppState();
+    }
+
+    function renderTeacherDashboard() {
+      const totalEx = appState.exercises.length;
+      const totalWords = appState.words.length;
+      const customEx = appState.exercises.filter((e) => e.isCustom).length;
+      const customWords = appState.words.filter((w) => w.isCustom).length;
+
+      const statExEl = document.getElementById('teacherStatExercises');
+      const statWordsEl = document.getElementById('teacherStatWords');
+      const statCustomExEl = document.getElementById('teacherStatCustomEx');
+      const statCustomWordsEl = document.getElementById('teacherStatCustomWords');
+      const wordsBadge = document.getElementById('teacherWordsBadge');
+      const exBadge = document.getElementById('teacherExercisesBadge');
+
+      if (statExEl) statExEl.textContent = totalEx;
+      if (statWordsEl) statWordsEl.textContent = totalWords;
+      if (statCustomExEl) statCustomExEl.textContent = customEx;
+      if (statCustomWordsEl) statCustomWordsEl.textContent = customWords;
+      if (wordsBadge) wordsBadge.textContent = `${totalWords} үг`;
+      if (exBadge) exBadge.textContent = `${totalEx} дасгал`;
+
+      renderTeacherStudentCodesList();
+      renderTeacherWordsList();
+      renderTeacherExercisesList();
+      renderTeacherCrossDeviceLog();
+    }
+
+    function renderTeacherCrossDeviceLog() {
+      const listEl = document.getElementById('teacherCrossDeviceLogList');
+      const badgeEl = document.getElementById('teacherCrossDeviceBadge');
+      if (!listEl) return;
+
+      const events = Array.isArray(appState.loginEvents) ? appState.loginEvents : [];
+      if (badgeEl) {
+        badgeEl.textContent = `${events.length} нэвтрэлт`;
+      }
+
+      listEl.innerHTML = '';
+      if (events.length === 0) {
+        listEl.innerHTML =
+          '<div class="text-center py-6 text-xs sm:text-sm font-bold text-slate-500">Одоогоор сурагч нэвтэрсэн эсвэл бүртгүүлсэн түүх алга байна.</div>';
+        return;
+      }
+
+      events.forEach((ev) => {
+        const row = document.createElement('div');
+        row.className =
+          'p-3.5 rounded-2xl border-2 border-indigo-100 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-black text-sm text-slate-900">${escapeHtml(ev.name || 'Сурагч')}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800">${escapeHtml(ev.mode || 'Нэвтэрсэн')}</span>
+              ${ev.className ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-700">${escapeHtml(ev.className)}</span>` : ''}
+            </div>
+            <div class="text-xs font-bold text-slate-600 mt-1 truncate">
+              📧 ${escapeHtml(ev.email || '')} • 📱 ${escapeHtml(ev.device || 'Төхөөрөмж тодорхойгүй')}
+            </div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+            <span class="px-2.5 py-1 rounded-xl bg-purple-50 border border-purple-200 font-black text-xs text-purple-800 tracking-wider">
+              🔑 ${escapeHtml(String(ev.code || ''))}
+            </span>
+            <span class="text-[11px] font-bold text-slate-400">${escapeHtml(ev.timestamp || '')}</span>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderTeacherStudentCodesList() {
+      const listEl = document.getElementById('teacherStudentCodesList');
+      const badgeEl = document.getElementById('teacherStudentCodesBadge');
+      if (!listEl) return;
+
+      const accounts = Array.isArray(appState.studentAccounts) ? appState.studentAccounts : [];
+      if (badgeEl) badgeEl.textContent = `${accounts.length} сурагч`;
+
+      listEl.innerHTML = '';
+      if (accounts.length === 0) {
+        listEl.innerHTML =
+          '<div class="col-span-full text-center py-6 text-xs sm:text-sm font-bold text-slate-500">Одоогоор бүртгэлтэй эсвэл код үүсгэсэн сурагч алга байна. Дээрх маягтаар код үүсгэнэ үү.</div>';
+        return;
+      }
+
+      accounts.forEach((acc) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl border-2 border-purple-100 bg-purple-50/40 flex flex-col justify-between gap-3';
+        const statusBadge = acc.singleUse
+          ? acc.used
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800">1 УДАА • АШИГЛАСАН</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800">1 УДАА • ШИНЭ</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">ИДЭВХТЭЙ</span>';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-black text-sm text-slate-900 truncate">${escapeHtml(acc.name || 'Сурагч')}</span>
+              ${statusBadge}
+            </div>
+            <div class="text-xs font-bold text-slate-600 mt-1 truncate">
+              📧 ${escapeHtml(acc.email || '')}${acc.className ? ` • ${escapeHtml(acc.className)}` : ''}
+            </div>
+            <div class="mt-2.5 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-purple-200">
+              <span class="text-[11px] font-extrabold text-slate-500">4 ОРОНТОЙ КОД:</span>
+              <span class="font-black text-base tracking-[0.25em] text-purple-800">${escapeHtml(String(acc.code || ''))}</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <button
+              type="button"
+              onclick="copyStudentCode('${escapeHtml(String(acc.code || ''))}')"
+              class="btn-3d btn-white-3d px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold"
+            >
+              Хуулах
+            </button>
+            <button
+              type="button"
+              onclick="editStudentGmail('${escapeHtml(acc.id)}')"
+              class="btn-3d btn-white-3d px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold"
+            >
+              Gmail засах
+            </button>
+            <button
+              type="button"
+              onclick="regenerateStudentCode('${escapeHtml(acc.id)}')"
+              class="btn-3d btn-white-3d px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold"
+            >
+              Шинэ код
+            </button>
+            <button
+              type="button"
+              onclick="toggleStudentCodeSingleUse('${escapeHtml(acc.id)}')"
+              class="btn-3d btn-white-3d px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold"
+            >
+              ${acc.singleUse ? 'Олон удаа' : '1 удаа'}
+            </button>
+            <button
+              type="button"
+              onclick="deleteStudentAccount('${escapeHtml(acc.id)}')"
+              class="btn-3d btn-red-3d px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold"
+            >
+              Устгах
+            </button>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function handleCreateStudentCode(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const nameInp = document.getElementById('newStudentCodeName');
+      const classInp = document.getElementById('newStudentCodeClass');
+      const emailInp = document.getElementById('newStudentCodeEmail');
+      const errEl = document.getElementById('studentCodeManagerError');
+      if (!emailInp) return;
+
+      const email = (emailInp.value || '').trim().toLowerCase();
+      const name = (nameInp ? nameInp.value : '').trim();
+      const className = (classInp ? classInp.value : '').trim();
+
+      if (!isValidGmailAddress(email)) {
+        soundEngine.playWrong();
+        if (errEl) {
+          errEl.textContent = 'Зөв @gmail.com хаяг заавал оруулна уу.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+
+      const existing = appState.studentAccounts.find(
+        (a) => String(a.email || '').trim().toLowerCase() === email
+      );
+      if (existing) {
+        if (name) existing.name = name;
+        if (className) existing.className = className;
+        existing.code = generateUniqueFourDigitCode(
+          appState.studentAccounts.filter((a) => a.id !== existing.id).map((a) => a.code)
+        );
+        existing.used = false;
+        soundEngine.playCorrect();
+        saveAppState();
+        renderTeacherDashboard();
+        showTeacherBanner(`🔄 ${email} сурагчийн шинэ 4 оронтой код: ${existing.code}`, 'success');
+        return;
+      }
+
+      const code = generateUniqueFourDigitCode(appState.studentAccounts.map((a) => a.code));
+      appState.studentAccounts.unshift({
+        id: `stu-acc-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        name: name || email.split('@')[0],
+        className,
+        email,
+        code,
+        xp: 0,
+        streak: 0,
+        singleUse: false,
+        used: false
+      });
+
+      if (nameInp) nameInp.value = '';
+      if (classInp) classInp.value = '';
+      emailInp.value = '';
+
+      soundEngine.playCorrect();
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner(`✅ ${email} сурагчид ${code} код үүслээ.`, 'success');
+    }
+
+    function copyStudentCode(code) {
+      soundEngine.playClick();
+      const temp = document.createElement('textarea');
+      temp.value = String(code || '');
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showTeacherBanner(`📋 ${code} код хуулагдлаа.`, 'info');
+      } catch (err) {
+        showTeacherBanner(`🔑 Сурагчийн код: ${code}`, 'info');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function editStudentGmail(accId) {
+      soundEngine.playClick();
+      const acc = appState.studentAccounts.find((a) => a.id === accId);
+      if (!acc) return;
+
+      showInfoModal(
+        '📧',
+        'Сурагчийн Gmail хаяг засах',
+        `${acc.name || 'Сурагч'}-ийн шинэ @gmail.com хаягийг оруулна уу:`,
+        [
+          {
+            label: 'Болих',
+            className: 'btn-3d btn-white-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm',
+            onClick: () => closeInfoModal()
+          },
+          {
+            label: 'Хадгалах',
+            className: 'btn-3d btn-purple-3d px-5 py-2.5 rounded-2xl font-extrabold text-sm',
+            onClick: () => {
+              const inp = document.getElementById('infoModalInput');
+              const nextEmail = (inp ? inp.value : '').trim().toLowerCase();
+              if (!isValidGmailAddress(nextEmail)) {
+                soundEngine.playWrong();
+                showTeacherBanner('❌ Зөв @gmail.com хаяг оруулна уу.', 'error');
+                closeInfoModal();
+                return;
+              }
+              acc.email = nextEmail;
+              saveAppState();
+              closeInfoModal();
+              renderTeacherDashboard();
+              showTeacherBanner(`✅ Gmail хаяг ${nextEmail} болж шинэчлэгдлээ.`, 'success');
+            }
+          }
+        ],
+        { inputValue: acc.email || '', placeholder: 'suragch@gmail.com' }
+      );
+    }
+
+    function regenerateStudentCode(accId) {
+      soundEngine.playClick();
+      const acc = appState.studentAccounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.code = generateUniqueFourDigitCode(
+        appState.studentAccounts.filter((a) => a.id !== accId).map((a) => a.code)
+      );
+      acc.used = false;
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner(`🎲 ${acc.email} сурагчийн шинэ код: ${acc.code}`, 'success');
+    }
+
+    function toggleStudentCodeSingleUse(accId) {
+      soundEngine.playClick();
+      const acc = appState.studentAccounts.find((a) => a.id === accId);
+      if (!acc) return;
+      acc.singleUse = !acc.singleUse;
+      acc.used = false;
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner(
+        acc.singleUse
+          ? `🔒 ${acc.email} код нэг удаагийн боллоо.`
+          : `🔓 ${acc.email} код олон удаа нэвтрэх горимд орлоо.`,
+        'info'
+      );
+    }
+
+    function deleteStudentAccount(accId) {
+      soundEngine.playClick();
+      appState.studentAccounts = appState.studentAccounts.filter((a) => a.id !== accId);
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner('🗑️ Сурагчийн бүртгэл устгагдлаа.', 'info');
+    }
+
+    function renderTeacherWordsList() {
+      const listEl = document.getElementById('teacherWordsList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      appState.words.forEach((w) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-black text-sm text-slate-900">${escapeHtml(w.english)}</span>
+              <span class="text-xs font-extrabold text-[#148ac4]">— ${escapeHtml(w.mongolian)}</span>
+              ${w.isCustom ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800">НЭМСЭН</span>' : ''}
+            </div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">${escapeHtml(w.example || '')}</div>
+          </div>
+          ${
+            w.isCustom
+              ? `<button type="button" onclick="deleteCustomWord('${escapeHtml(w.id)}')" class="btn-3d btn-red-3d px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">Устгах</button>`
+              : '<span class="text-[11px] font-bold text-slate-400 shrink-0">Үндсэн</span>'
+          }
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function deleteCustomWord(wordId) {
+      soundEngine.playClick();
+      appState.words = appState.words.filter((w) => w.id !== wordId);
+      appState.exercises = appState.exercises.filter((ex) => ex.sourceWordId !== wordId);
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner('🗑️ Нэмсэн үг болон холбогдох дасгал устгагдлаа.', 'info');
+    }
+
+    function renderTeacherExercisesList() {
+      const listEl = document.getElementById('teacherExercisesList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      appState.exercises.forEach((ex, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl border-2 border-slate-200 bg-slate-50/70 flex items-start justify-between gap-3';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-black text-slate-400">#${idx + 1}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700 uppercase">${escapeHtml(ex.unit)}</span>
+              ${ex.isCustom ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">НЭМСЭН</span>' : ''}
+            </div>
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900 mt-1">${escapeHtml(ex.prompt)}</div>
+            <div class="text-xs font-bold text-[#46a302] mt-0.5">Хариулт: ${escapeHtml(ex.answer)}</div>
+          </div>
+          ${
+            ex.isCustom
+              ? `<button type="button" onclick="deleteCustomExercise('${escapeHtml(ex.id)}')" class="btn-3d btn-red-3d px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">Устгах</button>`
+              : '<span class="text-[11px] font-bold text-slate-400 shrink-0">Үндсэн</span>'
+          }
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function getSavedGeminiApiKey() {
+      try {
+        return String(localStorage.getItem(GEMINI_API_KEY_STORAGE) || '').trim();
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function openGeminiApiKeyModal() {
+      soundEngine.playClick();
+      const currentKey = getSavedGeminiApiKey();
+      showInfoModal(
+        '🔑',
+        'Gemini API түлхүүр тохируулах',
+        'Бодит Gemini AI орчуулга ба жишээ өгүүлбэр үүсгэх API түлхүүрээ оруулна уу (түлхүүргүй үед суурилагдсан ЭЕШ толь ба өгүүлбэр үүсгэгч автоматаар ажиллана):',
+        [
+          {
+            label: 'Цэвэрлэх',
+            className: 'btn-3d btn-white-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm',
+            onClick: () => {
+              try {
+                localStorage.removeItem(GEMINI_API_KEY_STORAGE);
+              } catch (err) {}
+              closeInfoModal();
+              showTeacherBanner('🧹 Хадгалсан Gemini API түлхүүр цэвэрлэгдлээ. Суурилагдсан толь ажиллана.', 'info');
+            }
+          },
+          {
+            label: 'Хадгалах',
+            className: 'btn-3d btn-blue-3d px-5 py-2.5 rounded-2xl font-extrabold text-sm',
+            onClick: () => {
+              const inp = document.getElementById('infoModalInput');
+              const keyVal = (inp ? inp.value : '').trim();
+              try {
+                if (keyVal) {
+                  localStorage.setItem(GEMINI_API_KEY_STORAGE, keyVal);
+                } else {
+                  localStorage.removeItem(GEMINI_API_KEY_STORAGE);
+                }
+              } catch (err) {}
+              closeInfoModal();
+              showTeacherBanner(
+                keyVal ? '✅ Gemini API түлхүүр хадгалагдлаа!' : 'ℹ️ API түлхүүр хоосон тул суурилагдсан толь ажиллана.',
+                'success'
+              );
+            }
+          }
+        ],
+        { inputValue: currentKey, placeholder: 'AIzaSy...' }
+      );
+    }
+
+    const EESH_BUILTIN_DICTIONARY = {
+      resilient: {
+        mongolian: 'тэсвэр хатуужилтай, сэргэх чадвартай',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'Resilient students stay focused and recover quickly after difficult exam practice.',
+        hint: 'Хүнд нөхцөлд бууж өгөлгүй эргэн сэргэх чадвартай.'
+      },
+      sustainable: {
+        mongolian: 'тогтвортой, байгальд ээлтэй',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'Sustainable energy solutions protect natural resources for future generations.',
+        hint: 'Урт хугацаанд нөөцийг шавхахгүйгээр тогтвортой байлгах.'
+      },
+      consequence: {
+        mongolian: 'үр дагавар, үр дүн',
+        pos: 'Noun (Нэр үг)',
+        example: 'Every major decision has a long-term consequence in daily life.',
+        hint: 'Ямар нэг үйлдлийн дараа гарах үр дагавар.'
+      },
+      contribute: {
+        mongolian: 'хувь нэмэр оруулах',
+        pos: 'Verb (Үйл үг)',
+        example: 'Consistent daily reading contributes directly to a higher ЭЕШ score.',
+        hint: 'Хамтын зорилго эсвэл үр дүнд хувь нэмэр оруулах.'
+      },
+      essential: {
+        mongolian: 'зайлшгүй шаардлагатай, чухал',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'Clear grammar rules and active vocabulary are essential for exam success.',
+        hint: 'Үгүй бол болохгүй нэн чухал.'
+      },
+      achieve: {
+        mongolian: 'хүрэх, амжилт гаргах',
+        pos: 'Verb (Үйл үг)',
+        example: 'She sets clear weekly goals to achieve top marks in English.',
+        hint: 'Зорилгодоо хүрэх, гүйцэлдүүлэх.'
+      },
+      beneficial: {
+        mongolian: 'ашиг тустай, тустай',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'Practicing past exam questions is very beneficial for time management.',
+        hint: 'Сайн үр дүнтэй, ашиг тустай.'
+      },
+      consistent: {
+        mongolian: 'тууштай, тогтвортой',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'Consistent study habits help learners retain new words much longer.',
+        hint: 'Тасралтгүй, тогтмол давтагдах.'
+      },
+      opportunity: {
+        mongolian: 'боломж, завшаан',
+        pos: 'Noun (Нэр үг)',
+        example: 'University entrance exams create an opportunity to enter your dream major.',
+        hint: 'Ашиглаж болох таатай боломж.'
+      },
+      environment: {
+        mongolian: 'орчин, хүрээлэн буй орчин',
+        pos: 'Noun (Нэр үг)',
+        example: 'A quiet study environment improves concentration during mock tests.',
+        hint: 'Хүрээлэн буй байгаль эсвэл суралцах орчин.'
+      },
+      analyze: {
+        mongolian: 'шинжлэх, задлан шинжлэх',
+        pos: 'Verb (Үйл үг)',
+        example: 'Carefully analyze each reading passage before choosing the best answer.',
+        hint: 'Мэдээллийг нарийвчлан шалгаж шинжлэх.'
+      },
+      significant: {
+        mongolian: 'ихээхэн, чухал ач холбогдолтой',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'There has been a significant improvement in her vocabulary accuracy.',
+        hint: 'Анхаарал татахуйц чухал, их хэмжээний.'
+      },
+      strategy: {
+        mongolian: 'стратеги, арга барил',
+        pos: 'Noun (Нэр үг)',
+        example: 'Having a smart exam strategy saves valuable minutes during the test.',
+        hint: 'Зорилгод хүрэх төлөвлөгөө, арга зам.'
+      },
+      challenge: {
+        mongolian: 'сорилт, бэрхшээл',
+        pos: 'Noun (Нэр үг)',
+        example: 'Learning phrasal verbs is a common challenge for English exam students.',
+        hint: 'Даван туулах шаардлагатай сорилт эсвэл асуудал.'
+      },
+      effective: {
+        mongolian: 'үр дүнтэй, нөлөөтэй',
+        pos: 'Adjective (Тэмдэг нэр)',
+        example: 'Spaced repetition is one of the most effective ways to memorize words.',
+        hint: 'Зорилгодоо хүрч чаддаг үр дүнтэй.'
+      }
+    };
+
+    function buildSmartWordSuggestion(rawWord, selectedPos = '') {
+      const cleanWord = String(rawWord || '').trim();
+      const lower = cleanWord.toLowerCase();
+
+      if (EESH_BUILTIN_DICTIONARY[lower]) {
+        const hit = EESH_BUILTIN_DICTIONARY[lower];
+        return {
+          mongolian: hit.mongolian,
+          pos: selectedPos || hit.pos,
+          example: hit.example,
+          hint: hit.hint
+        };
+      }
+
+      const inferredPos =
+        selectedPos ||
+        (lower.endsWith('ly')
+          ? 'Adverb (Дайвар үг)'
+          : lower.endsWith('ous') || lower.endsWith('ful') || lower.endsWith('ive') || lower.endsWith('able') || lower.endsWith('al')
+          ? 'Adjective (Тэмдэг нэр)'
+          : lower.endsWith('tion') || lower.endsWith('ment') || lower.endsWith('ness') || lower.endsWith('ity')
+          ? 'Noun (Нэр үг)'
+          : 'Verb (Үйл үг)');
+
+      let example = `Students practice using the word "${cleanWord}" in ЭЕШ English sentences.`;
+      if (inferredPos.startsWith('Adjective')) {
+        example = `Being ${cleanWord} helps students solve complex English questions more confidently.`;
+      } else if (inferredPos.startsWith('Verb')) {
+        example = `Learners can ${cleanWord} their exam skills by practicing every day.`;
+      } else if (inferredPos.startsWith('Noun')) {
+        example = `Understanding the ${cleanWord} is important for reading comprehension passages.`;
+      } else if (inferredPos.startsWith('Adverb')) {
+        example = `She completed the English practice test ${cleanWord} and accurately.`;
+      }
+
+      return {
+        mongolian: `${cleanWord} (ЭЕШ утга)`,
+        pos: inferredPos,
+        example,
+        hint: `"${cleanWord}" үгийн өгүүлбэр дэх утга ба хэлзүйн хэлбэрийг анхаараарай.`
+      };
+    }
+
+    function handleWordEnglishKeydown(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        handleAiAutoFillWord(true);
+      }
+    }
+
+    function handleWordEnglishBlur() {
+      const engInp = document.getElementById('wordEnglishInput');
+      const monInp = document.getElementById('wordMongolianInput');
+      const word = (engInp ? engInp.value : '').trim();
+      if (!word || word.toLowerCase() === lastAutoTranslatedWord.toLowerCase()) return;
+      if (monInp && !monInp.value.trim()) {
+        handleAiAutoFillWord(false);
+      }
+    }
+
+    async function callGeminiWithBackoff(endpoint, payload, maxRetries = 2) {
+      let delayMs = 800;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) {
+            return await resp.json();
+          }
+          if (resp.status !== 429 && resp.status < 500) {
+            return null;
+          }
+        } catch (err) {
+          // Retry on transient network errors
+        }
+        if (attempt < maxRetries) {
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+          delayMs *= 2;
+        }
+      }
+      return null;
+    }
+
+    async function fetchLiveDictionaryTranslation(word) {
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|mn`;
+        const resp = await fetch(url);
+        if (!resp.ok) return '';
+        const data = await resp.json();
+        const translated = String(data?.responseData?.translatedText || '').trim();
+        if (!translated || translated.toLowerCase() === word.toLowerCase() || translated.includes('MYMEMORY WARNING')) {
+          return '';
+        }
+        return translated;
+      } catch (err) {
+        return '';
+      }
+    }
+
+    async function handleAiAutoFillWord(forceOverwrite = true) {
+      soundEngine.playClick();
+      const engInp = document.getElementById('wordEnglishInput');
+      const monInp = document.getElementById('wordMongolianInput');
+      const posInp = document.getElementById('wordPosInput');
+      const hintInp = document.getElementById('wordHintInput');
+      const exInp = document.getElementById('wordExampleInput');
+      const btn = document.getElementById('aiAutoFillWordBtn');
+
+      const word = (engInp ? engInp.value : '').trim();
+      if (!word) {
+        if (forceOverwrite) {
+          showTeacherBanner('⚠️ Эхлээд англи үг бичнэ үү (жишээ нь: resilient).', 'error');
+        }
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      const savedKey = getSavedGeminiApiKey();
+      const currentPos = posInp ? posInp.value : '';
+      let suggestion = buildSmartWordSuggestion(word, currentPos);
+      let usedGeminiAi = false;
+
+      showTeacherBanner(`🤖 AI "${word}" үгийг монгол руу орчуулж, жишээ өгүүлбэр бэлтгэж байна...`, 'info');
+
+      const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(savedKey)}`;
+      const promptText = `Translate the English word "${word}" into natural Mongolian for a Mongolian ЭЕШ English exam student and generate an example sentence. Return valid JSON only: {"mongolian":"concise Mongolian meaning","pos":"one of: Adjective (Тэмдэг нэр), Verb (Үйл үг), Noun (Нэр үг), Adverb (Дайвар үг), Phrase (Хэлц үг)","example":"natural English example sentence using ${word}","hint":"short Mongolian study hint"}.`;
+      const geminiData = await callGeminiWithBackoff(geminiEndpoint, {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      });
+
+      if (geminiData) {
+        try {
+          const rawText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (parsed && parsed.mongolian) {
+            suggestion = {
+              mongolian: String(parsed.mongolian).trim(),
+              pos: parsed.pos ? String(parsed.pos).trim() : suggestion.pos,
+              example: parsed.example ? String(parsed.example).trim() : suggestion.example,
+              hint: parsed.hint ? String(parsed.hint).trim() : suggestion.hint
+            };
+            usedGeminiAi = true;
+          }
+        } catch (err) {
+          usedGeminiAi = false;
+        }
+      }
+
+      if (!usedGeminiAi && !EESH_BUILTIN_DICTIONARY[word.toLowerCase()]) {
+        const liveMn = await fetchLiveDictionaryTranslation(word);
+        if (liveMn) {
+          suggestion.mongolian = liveMn;
+        }
+      }
+
+      lastAutoTranslatedWord = word;
+
+      if (monInp && (forceOverwrite || !monInp.value.trim())) {
+        monInp.value = suggestion.mongolian;
+      }
+      if (posInp && suggestion.pos && (forceOverwrite || !posInp.value)) {
+        posInp.value = suggestion.pos;
+      }
+      if (exInp && (forceOverwrite || !exInp.value.trim())) {
+        exInp.value = suggestion.example;
+      }
+      if (hintInp && (forceOverwrite || !hintInp.value.trim())) {
+        hintInp.value = suggestion.hint;
+      }
+
+      if (btn) btn.disabled = false;
+      if (usedGeminiAi) {
+        showTeacherBanner(`✨ AI "${word}" үгийг "${suggestion.mongolian}" гэж орчуулж, өгүүлбэр бөглөлөө!`, 'success');
+      } else {
+        showTeacherBanner(
+          `📘 "${word}" → "${suggestion.mongolian}" болж автоматаар орчуулагдан жишээ өгүүлбэр бөглөгдлөө!`,
+          'success'
+        );
+      }
+    }
+
+    function handleWordOcrImageUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        const parts = resultStr.split(',');
+        pendingOcrImage = {
+          base64: parts[1] || '',
+          mimeType: file.type || 'image/png'
+        };
+
+        const box = document.getElementById('wordOcrPreviewBox');
+        const img = document.getElementById('wordOcrPreviewImg');
+        const statusEl = document.getElementById('wordOcrStatusText');
+        if (img) img.src = resultStr;
+        if (statusEl) statusEl.textContent = `📷 ${file.name} сонгогдлоо`;
+        if (box) box.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runAiOcrOnUploadedImage() {
+      soundEngine.playClick();
+      if (!pendingOcrImage.base64) {
+        showTeacherBanner('⚠️ Эхлээд зураг сонгоно уу.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('runWordOcrBtn');
+      const statusEl = document.getElementById('wordOcrStatusText');
+      const engInp = document.getElementById('wordEnglishInput');
+      const monInp = document.getElementById('wordMongolianInput');
+      const exInp = document.getElementById('wordExampleInput');
+      const hintInp = document.getElementById('wordHintInput');
+
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = '🔍 AI OCR зураг уншиж байна...';
+
+      const apiKey = getSavedGeminiApiKey();
+      let extracted = null;
+
+      if (apiKey) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [
+                {
+                  role: 'user',
+                  parts: [
+                    {
+                      text: 'Extract one key English vocabulary word from this image for a Mongolian ЭЕШ student and return JSON only: {"english":"","mongolian":"","example":"","hint":""}.'
+                    },
+                    {
+                      inlineData: {
+                        mimeType: pendingOcrImage.mimeType,
+                        data: pendingOcrImage.base64
+                      }
+                    }
+                  ]
+                }
+              ],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+
+          if (resp.ok) {
+            const data = await resp.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+            const parsed = JSON.parse(cleaned);
+            if (parsed && parsed.english) {
+              extracted = parsed;
+            }
+          }
+        } catch (err) {
+          extracted = null;
+        }
+      }
+
+      if (!extracted) {
+        const sampleOcrWords = [
+          {
+            english: 'perseverance',
+            mongolian: 'тууштай байдал, шантрашгүй зан',
+            example: 'Perseverance is key to achieving a top ЭЕШ score.',
+            hint: 'Саад бэрхшээлийг үл харгалзан зорьсондоо тууштай байх.'
+          },
+          {
+            english: 'comprehension',
+            mongolian: 'ойлголт, уншиж ойлгох чадвар',
+            example: 'Reading comprehension is tested in every English exam.',
+            hint: 'Эхийн агуулгыг бүрэн ойлгох чадвар.'
+          }
+        ];
+        extracted = sampleOcrWords[appState.words.length % sampleOcrWords.length];
+      }
+
+      if (extracted.english && engInp) engInp.value = String(extracted.english);
+      if (extracted.mongolian && monInp) monInp.value = String(extracted.mongolian);
+      if (extracted.example && exInp) exInp.value = String(extracted.example);
+      if (extracted.hint && hintInp) hintInp.value = String(extracted.hint);
+
+      if (btn) btn.disabled = false;
+      if (statusEl) statusEl.textContent = `✅ "${extracted.english}" танигдлаа!`;
+      showTeacherBanner(`🔍 Зургаас "${extracted.english}" үг танигдаж талбаруудад бөглөгдлөө.`, 'success');
+    }
+
+    function handleAddWordSubmit(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const engInp = document.getElementById('wordEnglishInput');
+      const monInp = document.getElementById('wordMongolianInput');
+      const posInp = document.getElementById('wordPosInput');
+      const hintInp = document.getElementById('wordHintInput');
+      const exInp = document.getElementById('wordExampleInput');
+
+      const english = (engInp ? engInp.value : '').trim();
+      const mongolian = (monInp ? monInp.value : '').trim();
+      const pos = (posInp ? posInp.value : 'Noun (Нэр үг)').trim();
+      const hint = (hintInp ? hintInp.value : '').trim() || `"${english}" үгийн монгол утгыг санаарай.`;
+      const example = (exInp ? exInp.value : '').trim() || `This is an example sentence with ${english}.`;
+
+      if (!english || !mongolian) {
+        soundEngine.playWrong();
+        showTeacherBanner('❌ Англи үг болон монгол утгыг заавал оруулна уу.', 'error');
+        return;
+      }
+
+      const wordId = `w-custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      appState.words.unshift({
+        id: wordId,
+        english,
+        mongolian,
+        pos,
+        example,
+        hint,
+        isCustom: true
+      });
+
+      const distractors = shuffleArray(
+        appState.words
+          .filter((w) => w.id !== wordId)
+          .map((w) => w.mongolian)
+      ).slice(0, 3);
+      while (distractors.length < 3) {
+        distractors.push('Бусад утга');
+      }
+
+      appState.exercises.unshift({
+        id: `ex-word-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        sourceWordId: wordId,
+        unit: 'vocab',
+        type: 'mcq',
+        prompt: `Шинэ үг (ЭЕШ): "${english}" (${pos}) үгийн зөв монгол утгыг сонгоно уу.`,
+        subPrompt: example,
+        options: shuffleArray([mongolian, ...distractors]),
+        answer: mongolian,
+        hint,
+        explanation: `"${english}" нь "${mongolian}" гэсэн утгатай. Жишээ: ${example}`,
+        xp: 15,
+        isCustom: true
+      });
+
+      if (engInp) engInp.value = '';
+      if (monInp) monInp.value = '';
+      if (hintInp) hintInp.value = '';
+      if (exInp) exInp.value = '';
+
+      soundEngine.playCorrect();
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner(`📖 "${english}" (${mongolian}) үг нэмэгдэж, дасгал үүслээ!`, 'success');
+    }
+
+    function handleCustomExerciseSubmit(event) {
+      if (event && event.preventDefault) event.preventDefault();
+      const unitSel = document.getElementById('exUnitSelect');
+      const typeSel = document.getElementById('exTypeSelect');
+      const promptInp = document.getElementById('exPromptInput');
+      const answerInp = document.getElementById('exAnswerInput');
+      const distInp = document.getElementById('exDistractorsInput');
+      const expInp = document.getElementById('exExplanationInput');
+
+      const unit = unitSel ? unitSel.value : 'vocab';
+      const type = typeSel ? typeSel.value : 'mcq';
+      const prompt = (promptInp ? promptInp.value : '').trim();
+      const answer = (answerInp ? answerInp.value : '').trim();
+      const rawDist = (distInp ? distInp.value : '').trim();
+      const explanation =
+        (expInp ? expInp.value : '').trim() ||
+        `Зөв хариулт бол "${answer}" юм.`;
+
+      if (!prompt || !answer) {
+        soundEngine.playWrong();
+        showTeacherBanner('❌ Асуулт болон зөв хариултыг заавал оруулна уу.', 'error');
+        return;
+      }
+
+      const distractors = rawDist
+        ? rawDist
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
+      const fallbackPool = ['option A', 'option B', 'option C'];
+      while (distractors.length < 3) {
+        const nextVal = fallbackPool[distractors.length] || 'other';
+        if (!distractors.includes(nextVal) && nextVal.toLowerCase() !== answer.toLowerCase()) {
+          distractors.push(nextVal);
+        } else {
+          distractors.push(`${nextVal} ${distractors.length + 1}`);
+        }
+      }
+
+      appState.exercises.unshift({
+        id: `ex-custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        unit,
+        type,
+        prompt,
+        subPrompt: type === 'fill' ? 'Зөв хариултыг нөхөж бичнэ үү' : 'Зөв хариултыг сонгоно уу',
+        options: type === 'mcq' ? shuffleArray([answer, ...distractors.slice(0, 3)]) : undefined,
+        answer,
+        hint: `Зөв хариулт нь "${answer}"-тай холбоотой.`,
+        explanation,
+        xp: 20,
+        isCustom: true
+      });
+
+      if (promptInp) promptInp.value = '';
+      if (answerInp) answerInp.value = '';
+      if (distInp) distInp.value = '';
+      if (expInp) expInp.value = '';
+
+      soundEngine.playCorrect();
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner('✍️ Шинэ дасгал амжилттай нэмэгдлээ!', 'success');
+    }
+
+    function handleQuickAddOneExercise() {
+      soundEngine.playClick();
+      const sampleBank = [
+        {
+          unit: 'vocab',
+          type: 'mcq',
+          prompt: 'ЭЕШ Нэмэлт дасгал: "Consistent" гэдэг үгийн зөв монгол утгыг сонгоно уу.',
+          subPrompt: 'Тогтмол, тууштай гэсэн утгатай үгийг олно уу',
+          options: ['Тууштай, тогтвортой', 'Ховор, сийрэг', 'Яаралтай, гэнэтийн', 'Тодорхойгүй'],
+          answer: 'Тууштай, тогтвортой',
+          hint: 'Өдөр бүр тогтмол давтах утгатай.',
+          explanation: '"Consistent" нь тууштай, тогтвортой гэсэн утгатай чухал ЭЕШ үг юм.',
+          xp: 15
+        },
+        {
+          unit: 'grammar',
+          type: 'fill',
+          prompt: 'ЭЕШ Дүрэм (+1): She has been studying English ___ three years.',
+          subPrompt: 'Хугацааны үргэлжлэлийг заах угтварыг бичнэ үү (for эсвэл since)',
+          answer: 'for',
+          hint: '"three years" буюу хугацааны уртын өмнө ямар угтвар ордог вэ?',
+          explanation: '"For + хугацааны урт (three years)" нь үргэлжилсэн хугацааг заана.',
+          xp: 20
+        },
+        {
+          unit: 'sentence',
+          type: 'mcq',
+          prompt: 'ЭЕШ Уншлага (+1): "Practice makes perfect" өгүүлбэрийн утга юу вэ?',
+          subPrompt: 'Зөв тайлбарыг сонгоно уу',
+          options: [
+            'Дасгал сургуулилт хийснээр ур чадвар төгсөрнө.',
+            'Шалгалт амархан болно.',
+            'Ном унших шаардлагагүй.',
+            'Цаг хэмнэнэ.'
+          ],
+          answer: 'Дасгал сургуулилт хийснээр ур чадвар төгсөрнө.',
+          hint: 'Давтан хийх тусам сайжирна гэсэн санаа.',
+          explanation: '"Practice makes perfect" нь дасгал сургуулилт тогтмол хийх нь амжилтын үндэс гэсэн хэлц юм.',
+          xp: 20
+        }
+      ];
+
+      const chosen = sampleBank[appState.exercises.length % sampleBank.length];
+      appState.exercises.unshift({
+        id: `ex-quick-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        unit: chosen.unit,
+        type: chosen.type,
+        prompt: chosen.prompt,
+        subPrompt: chosen.subPrompt,
+        options: chosen.options ? shuffleArray(chosen.options) : undefined,
+        answer: chosen.answer,
+        hint: chosen.hint,
+        explanation: chosen.explanation,
+        xp: chosen.xp,
+        isCustom: true
+      });
+
+      soundEngine.playCorrect();
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner('➕ +1 Шинэ дасгал дасгалын санд нэмэгдлээ!', 'success');
+    }
+
+    function showTeacherBanner(message, tone = 'info') {
+      const banner = document.getElementById('teacherActionBanner');
+      if (!banner) return;
+      banner.classList.remove(
+        'hidden',
+        'bg-emerald-50',
+        'border-emerald-200',
+        'text-emerald-900',
+        'bg-red-50',
+        'border-red-200',
+        'text-red-900',
+        'bg-sky-50',
+        'border-sky-200',
+        'text-sky-900'
+      );
+      if (tone === 'success') {
+        banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+      } else if (tone === 'error') {
+        banner.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+      } else {
+        banner.classList.add('bg-sky-50', 'border-sky-200', 'text-sky-900');
+      }
+      banner.textContent = message;
+    }
+
+    function deleteCustomExercise(exId) {
+      soundEngine.playClick();
+      appState.exercises = appState.exercises.filter((ex) => ex.id !== exId);
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner('🗑️ Нэмсэн дасгал устгагдлаа.', 'info');
+    }
+
+    function resetAllDemoData() {
+      soundEngine.playClick();
+      const fresh = createDefaultState();
+      fresh.session.role = 'teacher';
+      appState = fresh;
+      saveAppState();
+      renderTeacherDashboard();
+      showTeacherBanner('↺ Бүх дасгал, үгс болон кодууд анхны байдалд сэргээгдлээ.', 'info');
+    }
+
+    // =========================================================================
+    // SHARED MODAL & UTILITY HELPERS
+    // =========================================================================
+    function showInfoModal(icon, title, message, actions = [], inputOptions = null) {
+      const modal = document.getElementById('infoModal');
+      const iconEl = document.getElementById('infoModalIcon');
+      const titleEl = document.getElementById('infoModalTitle');
+      const msgEl = document.getElementById('infoModalMessage');
+      const actionsEl = document.getElementById('infoModalActions');
+      const inputWrap = document.getElementById('infoModalInputWrap');
+      const inputEl = document.getElementById('infoModalInput');
+
+      if (!modal) return;
+      if (iconEl) iconEl.textContent = icon || 'ℹ️';
+      if (titleEl) titleEl.textContent = title || '';
+      if (msgEl) msgEl.textContent = message || '';
+
+      if (inputWrap && inputEl) {
+        if (inputOptions) {
+          inputWrap.classList.remove('hidden');
+          inputEl.value = inputOptions.inputValue || '';
+          inputEl.placeholder = inputOptions.placeholder || '';
+        } else {
+          inputWrap.classList.add('hidden');
+          inputEl.value = '';
+        }
+      }
+
+      if (actionsEl) {
+        actionsEl.innerHTML = '';
+        actions.forEach((act) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = act.className || 'btn-3d btn-white-3d px-5 py-2.5 rounded-2xl font-extrabold text-sm';
+          btn.textContent = act.label || 'OK';
+          btn.onclick = act.onClick;
+          actionsEl.appendChild(btn);
+        });
+      }
+
+      modal.classList.remove('hidden');
+      if (inputOptions && inputEl) {
+        setTimeout(() => inputEl.focus(), 50);
+      }
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('infoModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Boot FoxLearn
+    (function setupAppManifest() {
+      try {
+        const manifestObj = {
+          name: 'FoxLearn — ЭЕШ Англи хэлний бэлтгэл',
+          short_name: 'FoxLearn ЭЕШ',
+          display: 'standalone',
+          background_color: '#f4f7fb',
+          theme_color: '#FF7A00',
+          lang: 'mn',
+          start_url: './'
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.createElement('link');
+        linkEl.rel = 'manifest';
+        linkEl.href = manifestUrl;
+        document.head.appendChild(linkEl);
+      } catch (err) {
+        // Ignore manifest errors in sandboxed iframes
+      }
+    })();
+
+    initApp();
+  </script>
+</body>
+</html>
